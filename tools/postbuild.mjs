@@ -1,0 +1,9 @@
+// After vite: write the offline service worker with a precache list, and keep GitHub Pages from running Jekyll.
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
+const root = 'docs'; const all = []; const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : all.push(path.relative(root, p).split(path.sep).join('/')); } }; walk(root);
+const files = all.filter(f => !/sw\.js$|\.map$|^CNAME|site-|_sm\.webp|og\.jpg/.test(f)); const h = crypto.createHash('md5'); for (const f of files) h.update(f + fs.statSync(path.join(root, f)).size); const v = h.digest('hex').slice(0, 10);
+fs.writeFileSync(path.join(root, 'sw.js'), `const V='tanglwood-${v}';const F=${JSON.stringify(files)};
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{for(let i=0;i<F.length;i+=12)await Promise.all(F.slice(i,i+12).map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})));await self.skipWaiting()}))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tanglwood-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.location.origin))return;if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(q=>q.put(r,c));return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||caches.match('play/index.html'))));return}e.respondWith(caches.match(r,{ignoreSearch:true}).then(x=>x||fetch(r).then(y=>{if(y.ok){const c=y.clone();caches.open(V).then(q=>q.put(r,c))}return y})))});`);
+fs.writeFileSync(path.join(root, '.nojekyll'), ''); console.log('postbuild:', files.length, 'files cached offline,', (files.reduce((t, f) => t + fs.statSync(path.join(root, f)).size, 0) / 1e6).toFixed(1), 'MB');

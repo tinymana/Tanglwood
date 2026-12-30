@@ -1,0 +1,37 @@
+{
+  "name": "tanglwood",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TANGLWOOD: a road trip across machine-occupied America to a robot friend's basement.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node tools/postbuild.mjs",
+    "test": "vitest run",
+    "simulate": "vite-node tools/simulate.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-semi-condensed": "^6.0.2",
+    "@fontsource/graduate": "^6.0.2",
+    "@fontsource/share-tech-mono": "^6.0.0",
+    "idb-keyval": "^6.3.0",
+    "phaser": "^3.90.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "typescript": "5.9",
+    "us-atlas": "^3.0.1",
+    "vite": "^6.4.6",
+    "vite-node": "^3.2.4",
+    "vitest": "^3.2.7"
+  }
+}

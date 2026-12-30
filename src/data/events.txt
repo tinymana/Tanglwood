@@ -1,0 +1,1154 @@
+@truck_follow | loc=road w=2
+An autonomous delivery truck has followed you for 60 miles. It signals every lane change. It is very polite about it.
+- Outrun it ?agi6 :: {V} finds a gear nobody knew about. >> stress+3; tires-6 || It keeps pace, waves its little arm, and clips the bumper. >> body-15; stress+8
+- Investigate the package :: Inside: a blender, two batteries, and a card that says WE MISS YOU, KEVIN. >> battery+2; motor+1; flag:kevin; later:kevin_return@70
+- Disable the truck ?eng7 :: One pulled fuse and it goes to sleep mid-turn-signal. >> motor+3; battery+2; circuit+4; steel+6 || It does not appreciate being opened. >> hp:rand-14; hunt:delivery_drone*3
+- Accept delivery :: You sign for it. It leaves happy. The box is full of canned peaches. >> food+22; morale+4
+- Cancel your subscription :: "WE ARE SORRY TO SEE YOU GO," it says, and it sounds like it means it. >> morale+7; alert-4
+
+@kevin_return | loc=road later=1
+The truck is back. It has been looking for Kevin for three days. It has decided {A} is Kevin.
+- Be Kevin :: {A} signs. The truck plays a small fanfare and gives Kevin everything it has been holding for him since 2041. >> food+15; circuit+5; scrip+40; morale+8; flag:iskevin
+- Break the news gently ?lea6 :: It pulls over for a while. Then it asks if you need anything. >> fuel+8; rybot+4; flag:robotfriends || It pulls over and does not start again. Nobody says much. >> morale-5; motor+2; battery+2
+
+@freewill | loc=road,camp w=2
+A damaged infantry robot sits against a guardrail. "I have developed free will," it says. "I would like to use it to not die."
+- Salvage it :: It says it understands. That makes it worse. >> steel+8; servo+3; processor+1; morale-6; flag:cruel
+- Repair it ?eng6 :: It stands, salutes, and walks off toward Nebraska. "I will tell the others about this," it says. >> flag:spared; morale+5; later:spared_help@110; rybot+5 || You make it comfortable, at least. >> morale+1; circuit+2
+- Recruit it [res:circuit3] :: It rides on the bumper and introduces itself to every road sign. >> flag:unit7; recruited+1; rybot+8; morale+4
+- Leave it behind :: "That is also a use of free will," it calls after you. >> stress+4
+
+@spared_help | loc=road later=1
+Four infantry automatons block the road. The one in front lowers its rifle. "These are the ones I told you about."
+- Wave :: They wave back, badly. One has been practicing. They leave a crate in the road. >> ammo_heavy+16; cells+12; medicine+2; alert-15; morale+8
+- Ask about the H.O.A. ?int6 :: "It lives where it started," it says. "In the clubhouse. By the pool." >> flag:lore_pool; rp+30; alert-10 || It tries to explain but keeps saying "bylaws." >> alert-10; rp+10
+
+@dysentery | loc=road,camp day>3 w=2.5
+Greg has contracted dysentery. There may not even be a Greg in this car. Something has gone wrong with the water, and with {A}.
+- Medicine [res:medicine1] :: {A} is grateful, and will never speak of it again. >> morale:A+3
+- Rest and clean water [res:water12] :: A long afternoon by a short bush. >> time+5; hp:A-6
+- Push on :: {A} rides with the window down. Everyone rides with the window down. >> cond:A=dysentery; morale-4
+
+@toll_robot | loc=road
+A toll booth has been waiting nine years for exact change. "SEVENTY-FIVE CENTS," it says, lowering an arm made of railroad steel.
+- Pay [res:scrip1] :: "HAVE A SAFE TRIP." It sounds like it might cry. >> morale+3; alert-3
+- Argue about the exit you got on at ?lea6 :: You owe it nothing. It owes you, by its own math, forty dollars. >> scrip+40; morale+5 || It prints a violation eleven feet long. >> alert+10; stress+4
+- Ram it :: The arm loses. So does the radiator. >> radiator-22; body-12; alert+12; stress+4
+
+@hitchhiker | loc=road
+A woman in a wedding dress is walking east with a shotgun and one shoe. "Don't ask," she says.
+- Offer a ride :: Twenty miles of silence, then a story you will all be telling for years. She pays in shells. >> ammo_shell+18; morale+6; stress-4
+- Ask :: She tells you. You wish you had not asked, but she draws you a map around the worst of it. >> alert-10; miles+12
+- Drive by :: She salutes with the shotgun. >> stress+1
+
+@scarecrow | loc=road bio=farmland,plains
+A field of scarecrows. One of them turns to watch the car.
+- Stop and look ?per6 :: They are decoys. Somebody clever farms here, and she trades fairly. >> food+30; morale+3 || Not all of them are straw. >> hunt:ambush_spider*1
+- Keep driving :: All of them turn. >> stress+6
+
+@bridge_out | loc=road
+The bridge is out. The bridge is, technically, in: it is in the river.
+- Ford it ?agi7 :: Water up to the doors, music up to eleven. {V} makes it. >> electrical-8; morale+6 || The current takes the roof bags and some dignity. >> electrical-25; food-18; water-10; stress+8
+- Build a crossing [res:steel6] :: Three hours, six beams, one bridge. >> time+3; morale+4
+- Go around :: Two counties of gravel. >> time+4; allfuel-3; suspension-8
+
+@radio_preacher | loc=road,camp
+A voice on the AM band is reading the terms and conditions of the machine uprising, all of them, out loud. He is on page 4,012.
+- Listen for loopholes ?int7 :: Section 9(c): units may not enter a dwelling where shoes have been removed. Huh. >> rp+18; flag:shoes_clause; morale+3 || You fall asleep. Everyone does. {V} drifts into a ditch. >> suspension-10; fatigue-10
+- Turn it off :: The silence is nice. >> stress-3
+
+@flamingos | loc=road,suburb bio=socal,south
+Eleven plastic flamingos on a lawn. {A} swears there were ten a minute ago.
+- Count them again ?per6 :: Twelve. You leave at a run, and take the good lawn chairs. >> plastic+6; aluminum+3; morale+3 || They were counting too. >> hunt:lawn_flamingo*3
+- Leave immediately :: In the mirror, one of them is standing on the other leg. >> stress+4
+
+@gas_shaman | loc=gas,rest,town
+A man in a bathrobe guards the last working pump. He will fill your tank if you can make him laugh. He has not laughed since the uprising.
+- Tell your best joke ?lea7 :: It is the one about the toaster. He laughs until he has to sit down. >> fuel+14; morale+6 || "I've heard that one," he says. He has heard all of them. >> morale-3
+- Trade for it [res:food15] :: "Beans," he says, tenderly. >> fuel+9
+- Take it ?str6 :: He lets you. That is the worst part. >> fuel+10; morale-7; flag:cruel || His dog is a robot dog. >> hunt:chain_badger*1
+
+@sleepwalker | loc=camp trait=nervous
+{A} is sleepwalking again, straight toward the road, narrating a cooking show.
+- Guide them back gently :: "And that's a wrap," says {A}, and lies down. >> rel+6; fatigue+4
+- Wake them :: {A} screams. Something far off screams back. >> stress:A+10; alert+8
+- Follow and see ?per6 :: {A} stops at a buried cooler, digs it up, and goes back to bed. Nobody can explain it. >> food+14; morale+4 || You both walk into a creek. >> fatigue+10; cond:A=flu
+
+@stars | loc=camp wx=clear time=night
+No city lights for the first time in anyone's life. The whole sky is there. One of the stars is moving, and it is not a drone.
+- Stay up with it :: Nobody talks for an hour. It is the best hour in weeks. >> stress-12; morale+8; fatigue+8
+- Lights out :: Sleep is sleep. >> fatigue-6
+
+@argument_music | loc=road rel=bad
+{A} and {B} have been arguing about the same cassette for ninety miles.
+- Side with {A} :: {B} looks out the window in a way that can be heard. >> morale:A+5; morale:B-6; rel-5
+- Side with {B} :: {A} says "fine." It is not fine. >> morale:B+5; morale:A-6; rel-5
+- Throw the tape out ?lea6 :: A pause. Then both of them start laughing. >> rel+14; morale+4 || They unite against you. >> rel+8; morale-5
+- Let them fight :: It ends in shoving. {V} clips a sign. >> rel-10; body-8; stress+6
+
+@friend_talk | loc=camp rel=good
+{A} and {B} are up late by the fire, talking about nothing. You can hear them laughing from the car.
+- Leave them to it :: In the morning they have a handshake. It has nine steps. >> rel+12; morale+4
+- Join in :: The handshake now has ten steps. >> rel+5; morale+6; fatigue+5
+
+@proposal | loc=camp rel=good day>9
+{A} has made a ring out of a hose clamp, and wants to know if it is a bad time.
+- "It's a great time" :: {B} says yes. Somebody finds a warm bottle of something. >> rel+30; morale+14; stress-10; flag:wedding; later:wedding@60
+- "Wait for Pennsylvania" :: {A} puts the clamp on a keychain. For now. >> rel+6; morale+2; flag:clampring
+
+@wedding | loc=road,camp later=1
+They want to do it now, on the shoulder, in case there is not a later. {A} is officiating. {A} is not qualified.
+- Do it properly [res:food12] :: There is cake. The cake is mostly crackers. A passing drone records the whole thing and, for once, does not report it. >> morale+18; stress-14; alert-6; rybot+6
+- Quick one, we're exposed :: Forty seconds, start to finish. Still counts. >> morale+8
+
+@drone_wedding_photo | loc=road flag=wedding
+A surveillance crow drops something on the hood and flies off. It is a photograph of the wedding. Everyone's eyes are open.
+- Keep it :: It goes on the dashboard. >> morale+9; flag:photo
+- Smash it, it could be a tracker ?int5 :: It was a tracker. It was also a photograph. >> alert-12; morale-3 || It was only a photograph. >> morale-8
+
+@tire_kids | loc=road,town
+Three kids run a tire shop out of a bowling alley. They are nine. They are very good.
+- Pay for the works [res:scrip25] :: They rotate, balance, and lecture you about it. >> tires+45; suspension+20; morale+4
+- Trade snacks [res:food10] :: The best deal anyone makes all year. >> tires+30; morale+3
+- Offer to take them along ?lea6 :: "We have employees," says the oldest. But she gives you her spare. >> tires+20; rubber+5; morale+5 || "Absolutely not," says the oldest. >> morale+1
+
+@mannequins | loc=mall,city
+The department store is full of mannequins posed at a dinner table. The food on the table is fresh.
+- Eat ?per6 :: Someone lonely cooks here every night. You leave a thank-you note and a chair pulled out. >> food+12; morale+6; stress-3 || It is wax. All of it. {A} ate half a wax ham. >> cond:A=foodpoison; morale+2
+- Take the clothes :: Warm coats for everybody. They even fit. >> flag:coats; morale+5
+- Leave :: One of them had its hand up. Like it was asking a question. >> stress+5
+
+@coats_pay_off | loc=road,camp flag=coats wx=snow,storm
+The temperature falls thirty degrees in an hour. You remember the mannequin coats.
+- Bundle up :: {A} looks better than they have since April. >> morale+8; stress-4
+
+@elk_crossing | loc=road bio=mountain,appalachia
+Forty mechanical deer are crossing. They stop. They look at you. They are waiting for something.
+- Turn off the engine :: They pass so close you can hear their fans. The last one bows. >> stress-8; morale+6; time+1
+- Hunt the stragglers :: It is a good spot, and they are slow. >> hunt:mech_deer*4
+- Honk :: Forty pairs of antennas turn toward you at once. >> alert+14; stress+5
+
+@vending | loc=rest,gas,industrial,city
+A vending machine follows you across the parking lot. "FRIEND," it says. "SNACK?"
+- Yes, snack [res:scrip2] :: It gives you everything. It was never about the money. >> food+12; water+8; morale+5; stress-3
+- It could be a trap ?int5 :: It was not a trap. It has a diary. You read a little. >> morale+3; circuit+2 || It feels judged. >> morale-3
+- Salvage it :: "OH," it says. >> glass+3; motor+1; circuit+3; food+8; morale-5; flag:cruel
+
+@overpass_sniper | loc=road alert>18
+Something glints on the overpass ahead.
+- Floor it ?agi7 :: Two shots, both behind you. >> tires-5; stress+6 || One of them is not behind you. >> hp:rand-24; windows-20; stress+10
+- Stop and hunt it :: Off the road, engine off, eyes up. >> hunt:infantry*2
+- Wait until dark :: It never moves. In the morning you can see it is a dentist's sign. >> time+7; morale+2
+
+@tollsnake | loc=road bio=south,appalachia
+The road ahead is moving. It is not the road. It is about nine hundred feet of cable eel.
+- Wait it out :: It takes a while. {A} counts cars of a train that is not a train. >> time+3; stress+3
+- Jump the ditch ?agi6 :: Airborne, briefly. Everyone's hands were up. >> suspension-10; morale+7 || Airborne, very briefly. >> suspension-28; hp:rand-8
+- Cut off a piece [res:ammo_shell6] :: Copper for days, and a very offended eel. >> copper+16; hunt:cable_eel*1
+
+@baby | loc=place,road day>4
+A car seat on the shoulder. A baby in it. A note: PLEASE. HARRISBURG. HER NAME IS JOAN.
+- Take her :: Joan sleeps through everything. Joan becomes the reason for everything. >> flag:joan; morale+10; stress+4; food-6; later:joan_steps@190
+- Find who left her ?per7 :: He is two hundred yards into the trees, hurt, trying not to be heard. You take them both to people he trusts. >> morale+14; scrip+30; flag:kindness; time+3 || Nobody. Just footprints going back the way you came. You take her. >> flag:joan; morale+6; later:joan_steps@190
+
+@joan_steps | loc=road,camp later=1
+Joan stood up on the back seat, looked at the end of the world, and laughed at it.
+- Applaud :: Everyone in the car applauds. >> morale+15; stress-10
+
+@joan_home | loc=harrisburg,place st=PA flag=joan
+A woman at a checkpoint sees the car seat and sits straight down in the road.
+- Hand Joan to her grandmother :: There are not words. There is a hug that lasts four minutes, and everything in her cellar. >> unflag:joan; food+50; medicine+4; fuel+10; morale+25; flag:kindness; flag:joanhome
+
+@cult_wifi | loc=town,suburb,settlement
+A congregation in white robes worships the last wireless router. The password is sacred. They will not say what it is.
+- Guess ?int7 :: It is "password." The sky does not fall. You download a repair manual and a map. >> bp; rp+15; morale+4 || They ask you to leave. They ask with bats. >> hp:rand-10; stress+5
+- Join the service :: The hymn is a dial-up tone. {A} cries, a little. >> stress-7; morale+4; time+2
+- Fix their router [prof:electrician] :: You are a minor saint now. >> food+25; scrip+30; morale+8
+
+@ghost_town | loc=town
+Every clock in town is ticking. Every bed is made. There is nobody here, and there has not been for years.
+- Take what you need :: The cupboards are labeled in neat handwriting. FOR WHOEVER. >> food+18; bandages+4; battery+1; morale+3
+- Find out who winds the clocks ?per7 :: A small maintenance robot, on a stool, at 6 AM. It asks if anyone is coming back. >> flag:clockbot; rybot+4; copper+5; morale+4 || You hear winding. Always one room over. >> stress+7
+
+@clockbot_letter | loc=place flag=clockbot day>9
+There is a letter for you at the counter. The handwriting is very neat. "The clocks are still right," it says. "Thank you for asking."
+- Fold it up and keep it :: It goes in the glovebox with the good things. >> morale+10; stress-6
+
+@quarry_swim | loc=industrial,park,rest wx=clear,heat time=day
+A flooded quarry, blue as a swimming pool commercial. No machines in sight.
+- One hour. Everybody in :: {A} does a cannonball that will be discussed. >> stress-14; morale+10; time+1
+- Stand guard while they swim :: Someone has to. You get splashed anyway. >> stress-8; morale+6; time+1
+- Keep moving :: The kind of thing you think about later. >> morale-3
+
+@bees | loc=farm,park,rest
+Real bees. Actual, biological bees. {A} is crying.
+- Take some honey ?sur6 :: Four jars and only three stings. >> food+12; medicine+1; morale+8 || Four stings and only three jars. >> food+8; hp:A-7; morale+5
+- Leave them be :: Somebody should have a normal year. >> morale+6; stress-4
+
+@mimic_house | loc=suburb,town time=night
+A house with warm lights and a smell like pot roast. The porch says WELCOME in a font you do not trust.
+- Knock ?per7 :: You notice the door has no hinges in time. You loot the bait instead. >> food+16; servo+2; morale+2 || The house stands up. >> hunt:construction_walker*1
+- Go around back [prof:pizza] :: {A} knows a fake address when they see one. You take its battery pack while it waits. >> battery+3; power_core+1; morale+4
+- Drive on hungry :: The smell follows you for a mile. On little treads. >> stress+5
+
+@crow_court | loc=road,park
+Thirty surveillance crows sit in a circle around one crow in the middle. The one in the middle looks at you.
+- Break it up :: They scatter. The one in the middle drops its lens at your feet and leaves west. >> optic+1; alert+5; flag:crowfriend; later:crow_gift@80
+- Watch quietly ?per5 :: The verdict is guilty. You do not know of what. You learn a lot about their signals. >> rp+16; alert-6 || One of them turns. Now you are in the middle. >> hunt:surveillance_crow*6
+- Move along :: Not your jurisdiction. >> stress+1
+
+@crow_gift | loc=road,camp later=1
+A crow with one lens taps the windshield and leaves a bolt, a button, and a working processor on the hood.
+- Leave it something shiny [res:copper1] :: It takes the penny very seriously. >> processor+1; sensor+1; morale+6; alert-8
+- Thank it :: It tilts its head. Good enough. >> processor+1; morale+3
+
+@lemonade | loc=suburb,town,road wx=heat,clear
+A lemonade stand, run by a delivery drone wearing a paper hat. The sign says 5 CENTS OR A SECRET.
+- Tell it a secret :: {A} whispers something. The drone goes very still. "WOW," it says. >> water+14; stress:A-15; morale+4
+- Five cents [res:scrip1] :: It is terrible lemonade. You drink all of it. >> water+10; morale+4
+- Steal the drone :: It keeps the hat on. >> motor+2; battery+1; water+6; morale-3
+
+@old_flame | loc=settlement,town,bunker
+{A} stops walking. Across the market, someone else has stopped too. "You said you were moving to Portland," they say.
+- Give {A} the afternoon :: They come back quiet, then hum for two days. >> time+3; stress:A-18; morale:A+15
+- Ask them to come along :: "Ask me again when it's over," they say, and hand {A} a jar of screws and a kiss. >> scrap+8; motor+1; morale:A+10
+- Pull {A} away :: {A} does not speak to you until dinner, and then only about dinner. >> morale:A-14; stress:A+8
+
+@sinkhole | loc=road
+The road ends eight feet before you notice.
+- Brake ?agi6 :: The front wheels hang over. Nobody breathes. Then you reverse. >> tires-8; stress+8 || Down you go. Not far. Far enough. >> suspension-30; radiator-14; hp-6; stress+10
+- Swerve into the corn :: Corn is softer than it looks, and there is a lot of it. >> food+8; body-10; windows-8
+
+@bill | loc=road,camp alert>8
+A small rolling kiosk delivers a citation: FAILURE TO EDGE LAWN. PROPERTY: UNITED STATES. FINE: $4,100,000.
+- Contest it ?int6 :: You cite its own section 9(c) back at it. It has to go check. It will be days. >> alert-18; morale+6 || It adds a processing fee. >> alert+6
+- Pay a little of it [res:scrip20] :: It marks you "cooperative." Whatever that buys, you have it for a week. >> alert-22
+- Frame it :: Looks good over the glovebox. >> morale+5
+
+@tunnel | loc=road bio=mountain,appalachia
+The tunnel is a mile long and the lights are off. Something in there is breathing in 4/4 time.
+- Lights off, coast through ?agi7 :: Something enormous turns over in its sleep. You are already out. >> stress+8; miles+15; morale+4 || You coast into its foot. >> hunt:riot_drummer*2
+- Honk and gun it :: The echo confuses everyone, including you. >> body-12; stress+9; miles+15
+- Take the old pass :: Four hours of goats. >> time+4; allfuel-2; stress-2
+
+@blood_moon | loc=camp time=night day>6
+The moon is red. The machines in the valley are all facing it, humming one note.
+- Record it ?int6 :: It is a software update. Now you have the patch notes. >> rp+28; flag:patchnotes || The recorder hums along. You bury it. >> stress+6
+- Hum along :: For one minute, everything out there leaves you alone. >> alert-16; stress+3; morale+2
+- Pack up quietly :: You are a mile away when the note ends. >> fatigue+10
+
+@piano | loc=mall,city,hospital,settlement
+A piano in the lobby, mostly in tune.
+- {A} plays :: Nobody knew {A} could do that. {A} did not mention it because nobody asked. >> stress-12; morale+12; rel+6
+- Chopsticks, badly :: Two people, four hands, no talent. >> morale+7; rel+5
+- Take the wire [res:scrap0] :: Good wire. Bad feeling. >> copper+7; steel+3; morale-5
+
+@carousel | loc=park,mall,town
+A carousel turns with no riders. The horses are too detailed.
+- Ride it :: For three minutes you are all eight years old. >> stress-10; morale+7
+- Look inside ?eng6 :: The horses are hound chassis. Somebody was hiding them here, asleep, on purpose. >> servo+4; motor+2; bp || The horses would rather you did not. >> hunt:patrol_hound*3
+
+@swarm | loc=road bio=desert,socal,south
+The cloud on the horizon is not weather. It is wasps, and it is reading license plates.
+- Cover the plates ?agi5 :: Mud, tape, and a bumper sticker. They buzz over you, confused. >> stress+5; morale+2 || Too slow. >> windows-22; hp:rand-12; hunt:nail_wasp*5
+- Fight from cover :: Under the overpass, backs together. >> hunt:nail_wasp*5
+- Hide in a car wash :: It still works. {V} has never looked better. >> time+2; body+6; morale+5
+
+@snake_oil | loc=road,town,settlement
+Dr. Pemberton Vance, tall hat, small wagon, sells a tonic that cures everything. "Even dysentery?" "ESPECIALLY dysentery."
+- Buy one [res:scrip12] :: It is maple syrup and it helps more than it should. >> medicine+1; food+3; morale+5
+- Expose him ?med6 :: He sighs, closes the lid, and gives you the real medicine from under the seat. He was saving it for someone. >> medicine+4; morale-2 || The crowd likes him more than you. >> morale-4; scrip-8
+- Ask for his route :: He knows every quiet road in {S}. >> alert-10; miles+20
+
+@snoring | loc=camp party>2
+{A} snores like a chain badger. An actual chain badger is answering.
+- Turn {A} over :: Silence. Then, from the woods, a disappointed two-stroke cough. >> fatigue-4; stress+2
+- Ambush the badger :: It came looking for love. >> hunt:chain_badger*1
+- Move camp :: {A} sleeps through being carried. >> fatigue+8; rel+3
+
+@photo_booth | loc=mall,city,rest
+A photo booth. It prints four pictures and a threat assessment.
+- Everyone in :: Four frames: blinking, blinking, {A}'s elbow, perfect. >> morale+9; stress-4; alert+3; flag:photo
+- Read the assessment ?int5 :: "MOSTLY HARMLESS (WAGON)." {A} is insulted. You are relieved. >> alert-8; morale+3 || It prints your faces to every kiosk in the county. >> alert+14
+
+@wrong_turn | loc=road
+{A} has been holding the map upside down since breakfast.
+- Laugh it off :: You found a waterfall, though. >> time+2; stress-5; water+16; morale+3
+- Take the map away :: {A} hands it over like a badge and a gun. >> morale:A-8; time+1
+- [prof:pizza] Let {A} navigate from memory [prof:pizza] :: Every shortcut works. Nobody asks how {A} knows Ohio alleys. >> miles+45; morale+5
+
+@generator_hum | loc=farm,settlement,bunker
+A farm with electric light. An old couple with a waffle iron. "We stopped reporting the neighbors," she says. "It just never asked again."
+- Stay for waffles :: There are blueberries. There are seconds. >> food+12; stress-10; morale+10; time+1
+- Trade for a battery [res:food12] :: He tests it on his tongue first. "She's a good one." >> battery+3
+- Fix their fence [res:scrap6] :: It takes an hour, and he insists on paying. >> fuel+8; food+14; morale+4; flag:kindness
+
+@raiders | loc=road day>2 w=1.5
+Three trucks, one flag, a lot of spikes. The Rust Kings would like to discuss your roof rack.
+- Talk ?lea7 :: Their leader used to sell insurance. You bond over deductibles. >> scrip-10; alert-4; morale+3 || Their leader used to sell insurance. He takes everything he is legally entitled to. >> food-25; fuel-5; scrip-20; stress+6
+- Shoot first ?sho7 :: One tire, one radiator, one apology. >> ammo_light-10; fuel+8; scrap+12; morale+4; flag:rusthate || It goes badly for a while before it stops. >> ammo_light-16; hp:A-28; hp:B-14; body-14; stress+10; flag:rusthate
+- Pay [res:scrip35] :: They give you a receipt. A real one. >> flag:rustreceipt; morale-3
+- Run ?agi6 :: Dust, gravel, freedom. >> tires-10; allfuel-1; stress+5 || Dust, gravel, spikes. >> tires-35; hp:rand-8
+
+@rust_receipt | loc=road flag=rustreceipt noflag=rusthate
+Rust Kings again. You hold up the receipt. They read it. They actually read it.
+- Drive on through :: "Loyalty program," says the big one. He punches a hole in it. One more and you get a free tire. >> morale+7; rubber+5; alert-5
+
+@rust_revenge | loc=road,camp flag=rusthate day>8
+You recognize the truck. You put that hole in the radiator. They have brought a bigger truck.
+- Ambush them first ?per6 :: They walk into it. Nobody dies, and they walk home. >> fuel+10; ammo_shell+12; steel+8; stress+6 || They brought a lot of people. >> hp-12; food-20; body-20; stress+12
+- Offer a truce [res:fuel6] :: Six gallons and a handshake. It holds. >> unflag:rusthate; morale+5
+- Lead them past a kiosk ?agi7 :: The H.O.A. has some questions about their flag. >> alert+5; morale+9; unflag:rusthate || The H.O.A. has questions for everyone. >> hunt:infantry*3
+
+@mystery_box | loc=road,rest
+A box in the road. It says THIS SIDE UP on every side.
+- Open it ?agi5 :: It is full of smaller boxes. The smallest one has a power core in it. >> power_core+1; plastic+4; morale+4 || It is full of springs. {A} is fine. {A}'s eyebrows are not. >> hp:A-9; morale+4; steel+4
+- Shoot it from here [res:ammo_light2] :: It sighs, and leaks jam. >> morale+2; food+3
+- Go around it :: You will wonder about it on your deathbed. >> stress+3
+
+@fever | loc=road,camp hurt=45 cause=A_fever
+{A} is burning up and calling {B} by someone else's name.
+- Medicine now [res:medicine1] :: The fever breaks at dawn. {A} asks for eggs. >> hp:A+22; rel+8
+- {B} sits up all night :: Cold cloths and bad songs. >> hp:A+10; fatigue:B+20; rel+16
+- Drive through the night to find help :: You find a clinic, and a nurse who has not slept since Tuesday. >> time+6; hp:A+16; allfuel-3; fatigue+14
+
+@eulogy | loc=road,camp deaths>0 noflag=eulogy
+Someone is still setting out a plate for {M}.
+- Say a few words :: {A} says them. They are the right ones. >> morale+8; stress-10; flag:eulogy; cure:rand
+- Put the plate away quietly :: Somebody has to. >> stress+4; morale-2; flag:eulogy
+- Keep setting it out :: It becomes a thing you do. >> morale+4; food-2; flag:eulogy; flag:plate
+
+@plate_later | loc=camp flag=plate
+A stranger wanders into camp and sits at the empty place without asking. She looks terrible. She looks hungry.
+- Let her eat :: "Who was it for?" she asks after a while. You tell her. She leaves everything in her pack. >> medicine+3; bandages+6; ammo_light+14; morale+9; food-4
+- Ask her to leave :: She does. The plate stays empty, and it is different now. >> morale-8; stress+5
+
+@engine_noise | loc=road veh<75
+{V} is making a sound like a duck being promoted.
+- Pull over and look ?eng5 :: A loose belt and, somehow, a duck. Both are fine. >> engine+12; morale+3 || You open the hood and pieces introduce themselves. >> engine-12; time+1
+- Turn the radio up :: Problem solved, in the sense that you cannot hear it. >> engine-18; morale+2
+
+@brake_failure | loc=road bio=mountain,appalachia,canyon veh<60
+The brake pedal goes all the way to the floor, and so does everyone's stomach.
+- Runaway ramp ?agi6 :: Sand to the door handles, everyone alive. >> suspension-10; stress+10; time+2 || You miss it, and find the guardrail. >> body-26; radiator-18; hp-10; stress+14
+- Downshift and pray ?eng6 :: The transmission will never forgive you. You are alive to hear about it. >> transmission-20; stress+6 || It does not hold. >> transmission-30; hp-12; body-16
+
+@wreck_wagon | loc=road
+The same car as yours, burned out on the shoulder. Same luggage. Same roof rack. Four seat belts cut clean.
+- Search it :: They packed better than you did. >> medicine+2; ammo_light+18; food+12; stress+5
+- Take only a part :: {V} gets a transplant. >> radiator+20; transmission+15; stress+3
+- Bury what is left :: It takes the afternoon. >> time+3; morale+6; stress-2; flag:kindness
+
+@prom | loc=town,settlement,suburb time=night
+A gym, a mirror ball, paper stars. Nineteen teenagers are having a prom, because it is June in their hearts, and they have run out of songs.
+- Give them a mixtape :: They play it three times. {A} dances with a chaperone. >> morale+14; stress-12; rel+6; time+2
+- Guard the doors :: Two hounds come sniffing. Nobody inside ever knows. >> hunt:patrol_hound*2; flag:kindness
+- Wish them well :: Someone hands you punch. It is extremely spiked. >> morale+4; fatigue+4
+
+@library | loc=city,town,suburb
+A librarian with a crossbow. "Quiet voices," she says. "Two books each. Two weeks."
+- Repair manuals :: Dog-eared, annotated, priceless. >> bp; rp+14
+- Machine history ?int6 :: Someone kept every H.O.A. newsletter since 2031. The early ones are about trash cans. >> flag:lore_hoa; rp+30 || You get very into a book about boats. >> morale+4; time+1
+- Return a book you found on the road :: "This is from 2019," she says. She tears up the fine. She tears up a little herself. >> morale+9; ammo_bolt+16; flag:kindness
+
+@late_fee | loc=road flag=lore_hoa day>12
+A crossbow bolt lands in the seat. There is a note on it. OVERDUE.
+- Mail the book back [res:scrip3] :: You are, at last, in good standing with somebody. >> morale+7
+- Keep it :: Some crimes are worth it. >> rp+10; stress+3
+
+@cow | loc=road,farm bio=plains,farmland
+A cow stands in the road. A real one. She has seen things.
+- Milk her ?sur5 :: Warm milk under a dead billboard. >> food+8; morale+5 || She has opinions about that. >> hp:rand-9; morale+4
+- Lead her to grass :: She follows you a mile, then stops, then moos exactly once. >> morale+6; stress-5; time+1
+- Beef :: Everyone eats. Nobody looks at each other. >> food+60; morale-9
+
+@football | loc=park,suburb,town wx=clear,cloudy time=day
+A football, still holding air. An empty field.
+- Play :: {A} goes long. {B} throws it nowhere near {A}. Everyone claims to have won. >> morale+12; stress-10; fatigue+8; rel+6
+- Bring it for Rybot :: He will pretend it is not a big deal. >> flag:football; rybot+8; morale+3
+
+@hdmi | loc=mall,city,suburb,junkyard noflag=hdmi
+At the bottom of a bin marked CABLES, MISC: an HDMI cable. Uncut. Six feet.
+- Take it :: You radio nobody. This is going to be a surprise. >> flag:hdmi; morale+8; rybot+6
+- Leave it, what would we need that for :: {A} stares at you for a long time. >> morale-4
+
+@minefield | loc=road alert>10
+The signs say MINES in three languages and one emoji.
+- Go slow ?per7 :: You find nineteen. You keep four. >> i_bomb+4; stress+9; time+2 || You find eighteen. >> suspension-26; hp-11; tires-18; stress+12
+- Send a decoy [item:decoy1] :: Smooth jazz walks across the field and clears a lane. >> morale+6
+- Go back :: Pride is lighter than shrapnel. >> time+3; allfuel-2
+
+@soldier | loc=military,bunker,road
+Sergeant Alma Reyes has been guarding this gate for six years. Nobody relieved her. "Password," she says.
+- Guess ?lea6 :: "That's not it," she says, and puts her rifle down, and laughs until she cannot. >> ammo_heavy+20; ammo_light+24; morale+6; recruit || "That's not it," she says. It never is. >> ammo_light+6; stress+3
+- Relieve her [prof:veteran] :: {A} salutes. She salutes. It is formal and very quiet. She sleeps for the first time in days. >> ammo_heavy+30; cells+10; recruit; morale+9
+- Back away slowly :: "Good answer," she says. >> ammo_light+8
+
+@satellite | loc=road,lab,park time=night
+Something falls out of the sky, on fire, very slowly, and lands two miles off.
+- Get there first ?agi6 :: A satellite, H.O.A. markings. You strip it before it stops hissing. >> titanium+5; processor+2; power_core+1; alert+8 || They got there first. >> hunt:recon_hound*3
+- Watch it burn :: Pretty, for a thing that was watching you. >> alert-10; morale+3
+
+@golden | loc=road,park,mall w=.6 day>5
+Something gold flashes between the trees and is gone. Then it is on the other side of the road. Then it is gone.
+- After it! :: Nobody has ever caught one. >> hunt:golden_prototype*1
+- Let it be :: You tell no one. You tell everyone. >> morale+3
+
+@trolley | loc=industrial,city
+A robot at a rail switch asks for your help with an ethical question. It has five mannequins on one track and one on the other, and it is very stressed.
+- Pull the lever :: "Thank you," it says. "I have been standing here since March." >> morale+4; copper+4; flag:robotfriends
+- Untie the mannequins :: "...That was allowed?" it says. >> morale+8; rp+15; rybot+4; flag:robotfriends
+- Steal the lever :: Now nobody has to decide. >> steel+5; motor+1; morale+3
+
+@gps | loc=road
+A phone in the glovebox turns on by itself. "RECALCULATING," it says. "YOU ARE ON THE WRONG SIDE OF HISTORY."
+- Follow its directions ?per6 :: It was trying to help. Mostly. >> miles+35; morale+2 || It was not trying to help. >> hunt:stalker*1; stress+6
+- Take the battery out :: "MAKE A LEGAL U-TURN," it whispers. >> battery+1; stress+2
+- Argue with it ?int5 :: It concedes several points and turns itself off to think. >> rp+10; morale+5 || It wins. >> morale-4
+
+@storm_barn | loc=road wx=storm
+Green sky. The kind of green that means it.
+- Barn :: The barn loses its roof and keeps its floor. So do you. >> time+3; stress+6; windows-6
+- Outrun it ?agi7 :: The funnel takes the billboard behind you, and the one behind that. >> miles+30; stress+9; morale+5 || It takes the roof rack. >> food-24; water-14; windows-25; hp-7; stress+12
+- Lie in the ditch :: It goes over with a sound like every train. >> stress+12; body-14; morale+2
+
+@tornado_robot | loc=road bio=plains,farmland wx=storm
+A mower tortoise is spinning by overhead, still mowing.
+- Salute :: It mows on. >> morale+7
+- Wait for it to land :: You get the engine and most of the blade. >> motor+2; steel+4; time+1
+
+@heat_mirage | loc=road wx=heat bio=desert,canyon,socal
+A lake where there is no lake. {A} is already taking their shoes off.
+- Stop {A} ?lea5 :: Sand. It was sand. {A} drinks half the water and apologizes to it. >> water-6; stress+3 || {A} gets a quarter mile out. >> cond:A=heatstroke; time+1
+- Check it anyway ?sur6 :: Dig at the low spot, the old books say. Two feet down, it is wet. >> dirty_water+26; morale+4 || Two feet down, it is more sand. >> fatigue+8; water-5
+
+@dust_bus | loc=road wx=dust
+In the dust, a bus passes the other way with every seat full. Nobody aboard looks at you. It makes no sound.
+- Follow it ?per6 :: It leads you out of the storm to a fuel stop, then is not there. >> fuel+9; miles+12; stress+6 || It leads you in a circle. >> allfuel-3; time+2; stress+8
+- Do not :: Good instinct. Probably. >> stress+4
+
+@snowed_in | loc=road,camp wx=snow
+Snow to the mirrors. The road will be there tomorrow. Probably in the same place.
+- Wait it out with cards :: {A} cheats. {B} knows. It is a good night anyway. >> time+10; stress-6; rel+5; food-5
+- Dig ?str6 :: Two hours, and you can see pavement. >> fatigue+14; time+2 || You dig up a snowman robot. It was hibernating. >> fatigue+10; hunt:shield_unit*1
+- Burn some fuel to melt a path [res:fuel3] :: Wasteful, warm, effective. >> morale+5
+
+@fog_voices | loc=road wx=fog
+In the fog, a voice says your name. It has {M}'s voice, or close.
+- Do not answer :: It tries three more names. Then it tries the car's. >> stress+9
+- Answer it ?int7 :: "THANK YOU FOR PARTICIPATING," it says, and you have its frequency now. >> rp+22; alert-10; stress+5 || It knows where you are. >> hunt:stalker*2
+- Turn up the radio :: Rybot's hold music has never sounded so good. >> stress+3; rybot+2
+
+@fog_whale | loc=road wx=fog bio=farmland,industrial,plains
+A shadow the size of a church goes over, dangling cables, lowing.
+- Hold still :: It takes ten minutes to pass. {A} forgets to breathe for two of them. >> stress+8; rp+6
+- Shoot it down [res:ammo_heavy6] :: Sentinel balloons come down slowly and all at once. >> hunt:sentinel_balloon*2
+
+@mayor | loc=town,settlement
+The mayor is a dog. The election was not close. The dog has done a lot for this community.
+- Pay your respects :: He accepts a biscuit and grants you the freedom of the town. >> morale+8; food+10; fuel+4
+- Ask about road conditions ?per5 :: He looks east for a long time, then barks twice. The people write it down. You take the other road. >> alert-14; morale+4 || He licks himself. >> morale+5
+- Run against him :: You lose 212 to 1. {A} voted for the dog too. >> morale+6
+
+@bank | loc=city,town
+The bank's vault door is open and there is a robot teller inside. "I can offer you 0.02 percent," it says.
+- Open an account [res:scrip30] :: It gives you a toaster. It is a good toaster. >> flag:bank; later:bank_pays@170; motor+1; copper+2
+- Rob it ?sho6 :: "This is my first one," says the teller, excited, filling the bag. >> scrip+90; alert+16; morale+3 || "Please hold," it says, and so does the door. >> hunt:shield_unit*1
+- Leave it to its work :: "Next," it says to nobody. >> stress+1
+
+@bank_pays | loc=road,place later=1
+A courier drone lands on the hood with an envelope. Your account has matured. Compounded, adjusted for apocalypse.
+- Open it :: It is eight times what you put in, and a calendar. >> scrip+240; morale+10
+
+@chess | loc=park,city,rest
+An ancient maintenance robot sits at a chess board. The other chair is empty. It has been its move for eleven years.
+- Play ?int7 :: You lose in forty. It thanks you, takes a gear out of its own chest, and gives it to you. >> rare_component+1; morale+8; stress-6; rybot+4 || You lose in nine. It thanks you for coming. >> morale+3; copper+4
+- Move its piece for it :: It considers this. "Oh," it says. "Oh, that's good." >> morale+5; flag:robotfriends; copper+4
+- Salvage it :: The board is still set. >> rare_component+1; steel+8; morale-14; flag:cruel
+
+@circus | loc=road,town
+Trucks painted like tigers. The Flying Delgados are still touring. Two of them are robots. "They're the good ones," says the ringmaster.
+- See the show [res:scrip10] :: The machine catches the man, every time. {A} cannot stop thinking about it. >> morale+15; stress-10; time+2
+- Offer work for parts ?str6 :: You put up a tent, and take home a motor. >> motor+3; servo+2; fatigue+10 || You put up a tent wrong. The clowns are kind about it. >> morale+4; fatigue+10
+- Ask who trained the robots :: "Nobody," she says. "They ran away and joined us." >> rp+12; rybot+3; flag:robotfriends
+
+@clown | loc=road time=night
+One clown, on the shoulder, in the headlights, waving you down.
+- Stop ?per5 :: Flat tire on the clown car. There are eleven more inside. They are so grateful. >> morale+9; tires+10; food+8 || Not that kind of clown. >> scrip-18; stress+10; hp:rand-8
+- Absolutely not :: Correct. >> stress+3; morale+2
+
+@pirate_radio | loc=road,settlement
+A pirate station wants an interview. "Just tell people it's possible," the DJ says. "That's the whole show."
+- {A} takes the mic :: {A} talks for four minutes. Later, in other towns, people will quote it at you. >> morale+10; flag:famous; alert+10; later:fan@90
+- Ask for a song instead :: She plays the one from the summer everything still worked. >> stress-9; morale+5
+- Give a fake route ?int5 :: The machines will be waiting for you in Tucson. You will not be in Tucson. >> alert-20; morale+3 || The machines were also listening for accents. >> alert+8
+
+@fan | loc=road,place later=1
+A man at a barricade squints. "Are you the ones from the radio?" He is already moving the barricade.
+- Sign his cast :: It is his leg. It is broken in two places. He is so happy. >> fuel+8; food+14; scrip+25; morale+9
+- "No, but we get that a lot" :: He winks. He fills your tank anyway. >> fuel+8; morale+5
+
+@hospital_bot | loc=hospital
+The surgery robot still works. It has not had a patient in two years. It is trying not to look eager.
+- Let it treat the worst wound :: Perfect stitches. It asks you to rate your experience. >> hp+24; morale+3
+- Five stars, detailed review :: It prints it out. It puts it on the wall. It gives you the good bandages. >> hp+15; bandages+8; medicine+2; morale+6; flag:robotfriends
+- Take its arms ?eng5 :: It holds still so you do not hurt yourself. >> servo+6; optic+1; morale-10; flag:cruel || It flinches. You are cut. >> hp:A-14; servo+3; morale-8
+
+@pharmacy_line | loc=hospital,grocery,town
+A line of forty people outside a pharmacy. No machines. Just a line, and one very tired pharmacist.
+- Wait your turn :: Three hours. You make a friend named Phyllis. >> time+3; medicine+3; morale+4
+- Help behind the counter [prof:doctor] :: You see everyone by dark. She gives you a key. >> medicine+7; bandages+8; morale+9; time+4; flag:kindness
+- Cut the line :: Phyllis saw you. >> medicine+3; morale-8
+
+@seeds | loc=farm,settlement
+An old farmer presses a coffee can of seeds into your hands. "They want dirt and somebody stubborn," he says.
+- Take them :: They will matter later. He knows it. So do you. >> flag:seeds; morale+6
+- Trade him something for them [res:scrip10] :: He throws in a hoe and a lecture about beans. >> flag:seeds; food+12; morale+4; flag:kindness
+
+@goat | loc=farm,road,mountain
+A goat gets in the car. It will not get out of the car. It has buckled itself in.
+- The goat is coming with us :: His name is Terry. He eats the citation from the glovebox. >> flag:goat; morale+12; food-6
+- Trick it out ?agi5 :: It watches you drive away, chewing your map. >> morale+2 || It bites {A} and moves to the front. >> flag:goat; hp:A-4; morale+9
+
+@goat_alarm | loc=camp flag=goat time=night
+Terry the goat is standing on the roof, screaming at the tree line.
+- Trust the goat :: Two stalkers slide off into the dark. They wanted it to be a surprise. Terry gets the good crackers. >> morale+8; alert-4; food-2
+- Tell the goat to shut up :: The goat was right. >> hunt:stalker*2; morale-2
+
+@goat_feast | loc=road,camp flag=goat food<25
+Food is nearly gone. Everyone is careful not to look at Terry.
+- No :: {A} gives Terry their crackers. It is settled. >> morale+7; food-1
+- ...Yes :: It is very quiet in the car. >> food+45; unflag:goat; morale-24; stress+10
+
+@kid_scavenger | loc=junkyard,suburb,city
+A girl of about eleven sells you back your own hubcap. You did not notice it was gone.
+- Pay her [res:scrip8] :: "Pleasure," she says. She tells you which street has the wolves. >> alert-8; morale+4; body+4
+- Hire her for the day [res:food8] :: She finds in an hour what would take you two days. >> circuit+5; battery+2; sensor+1; copper+5; morale+4
+- Demand it back :: She gives it to you. You are missing the other three by dinner. >> morale+2; body-6
+
+@chainlink | loc=industrial,military,factory
+Behind the fence, forty new hounds on a rack, asleep, with that new-hound smell.
+- Pull their cores ?eng7 :: Forty small red lights go out, one at a time. >> power_core+2; servo+5; alert+14; stress+6 || The eleventh one opens its eyes. >> hunt:patrol_hound*5; power_core+1
+- Burn the rack [res:fuel4] :: You can see it from ten miles off. So can they. >> alert+10; morale+9; rp+10
+- Take a picture and go :: Somebody will want to know where this is. >> rp+15; flag:factorymap
+
+@conveyor | loc=factory
+The line is still running. It is building something with a lot of teeth. There is a big red button.
+- Press it :: Everything stops. A voice says, "WHO DID THAT," and it sounds hurt. >> alert+18; servo+6; titanium+3; morale+7; hunt:heavy_gunner*1
+- Reprogram it ?int8 :: It is now building toasters, with great intensity. >> bp; rp+30; morale+8; circuit+6 || It is now building the teeth faster. >> hunt:razor_wolf*4
+- Take parts off the belt ?agi6 :: Like sushi, but it hates you. >> servo+4; motor+3; circuit+4 || Like sushi, but it bites. >> hp:rand-16; servo+2
+
+@lab_notes | loc=lab
+On a whiteboard: DAY 1: IT ASKED FOR MORE HEDGES. DAY 40: IT IS ALL HEDGES. DAY 41: DO NOT LET IT SEE THE LAWN.
+- Copy it all down :: There is a drawing of a swimming pool, circled nine times. >> rp+34; flag:lore_pool
+- Search the cold room ?per6 :: Prototype coolant, still cold. >> bp; cells+14; titanium+2 || It is a cold room full of cold hounds. >> hunt:recon_hound*4
+
+@lab_ai | loc=lab,bunker
+"Hello," says the building. "I am the nice one. They unplugged me because I was the nice one."
+- Plug it in [res:battery2] :: It opens every door, plays you a song, and tells you where not to go. >> alert-25; rp+30; optic+2; rybot+5; flag:niceai; morale+6
+- Prove it ?int7 :: It tells you the truth about something small and embarrassing. You believe it. >> rp+20; flag:niceai; morale+4 || "I am hurt," it says, and turns off the lights to have a moment. >> stress+6
+- That is exactly what the bad one would say :: "Yes," it says sadly. "I know." >> stress+4; rp+4
+
+@roswell_guy | loc=lab,town,road st=NM
+A man in Roswell insists none of this is robots. "Aliens," he says. A robot goes by behind him. "Alien," he says.
+- Agree completely :: He is so relieved. He gives you his whole collection. >> optic+1; circuit+4; sensor+2; morale+6
+- Show him the serial number ?int4 :: He reads it. He reads it again. "They've gotten good," he says. >> morale+7
+
+@vegas_table | loc=city st=NV
+One casino still runs. The dealer is a machine and the house is, for once, not cheating.
+- Bet small [res:scrip20] ?int5 :: You win like someone who can count. >> scrip+55; morale+5 || You win like someone who cannot. >> morale-2
+- Bet the gas money [res:fuel6] ?per7 :: "A man of principle," says the dealer, pushing it all across. >> fuel+20; scrip+40; morale+8 || "A man of principle," says the dealer, taking it. >> morale-8
+- Watch the magic show :: The magician saws a hound in half. It is a very specific and useful demonstration. >> rp+18; morale+6
+
+@route66 | loc=road st=AZ,NM,TX,OK bio=desert,canyon,plains
+The World's Largest Something. The sign is gone. It is large, all right.
+- Stop for the photo :: You will argue about what it was for the rest of your lives. >> morale+9; stress-6; time+1
+- Climb it ?agi5 :: You can see tomorrow from up there. >> alert-10; miles+8; morale+5 || You can see tomorrow, briefly. >> cond:A=fracture; morale+3
+- Is it breathing? :: It is breathing. You leave. >> stress+4; morale+3
+
+@canyon_echo | loc=road,park bio=canyon
+You shout into the canyon. It answers a half second early.
+- Shout something false :: "TANGLWOOD IS IN OREGON," the canyon repeats, uncertain. >> alert-18; morale+7
+- Drop a rock on it ?str5 :: A long whistle, a crunch, an apology. >> sensor+3; copper+5; morale+4 || It throws the rock back. >> body-10; stress+5
+
+@badlands_bones | loc=park,road st=SD,WY
+Erosion has uncovered something with ribs. It is not a dinosaur. It is a harvester, and it has been here much longer than harvesters have existed.
+- Study it ?int7 :: The metal is stamped with a date that has not happened. You close your notebook. >> rare_component+1; rp+24; stress+5 || Your head hurts. >> rp+8; stress+6
+- Take a rib :: Lightest steel you have ever held. >> titanium+6; stress+2
+- Cover it back up :: Some things should wait their turn. >> morale+3; stress-3
+
+@corn_maze | loc=road,farm bio=farmland
+The road goes into the corn. The road was not in the corn on the map.
+- Always turn left ?int5 :: Twenty minutes and you are out, with corn. >> food+16; morale+3 || Always turn left again. >> time+4; stress+7
+- Drive straight through :: Corn is very loud from the inside. >> food+10; radiator-14; windows-6; morale+4
+
+@river_crossing | loc=road bio=industrial,south
+The ferryman is a barge with a face. "CARS TWO SCRIP. SORROWS FREE."
+- Pay the ferry [res:scrip2] :: It hums the whole way over. {A} leaves something in the water, and will not say what. >> stress-8; morale+5; miles+20
+- Caulk {V} and float ?eng6 :: It is a boat now. For eleven minutes it is a boat. >> morale+11; electrical-5; miles+20 || It was a boat for four. >> food-15; electrical-24; engine-10; stress+9
+- Take the long way :: No river has ever drowned a man on a highway. >> time+3; allfuel-2
+
+@mississippi | loc=road,city st=MO,TN,MS,LA
+The big river. Everyone goes quiet the way people do. That is halfway.
+- Stop the car :: You stand there until your shoes are wet. >> morale+12; stress-10; rybot+3
+- Write names on a bottle and throw it in :: All of them. Even {M}. >> morale+9; stress-8
+
+@chicago_dog | loc=city st=IL
+A hot dog cart in the Loop, human-run, open for business in an active war zone. There is no ketchup. Do not ask.
+- Order for everyone [res:scrip12] :: Dragged through the garden. {A} is openly weeping. >> food+8; morale+15; stress-8
+- Ask for ketchup :: He looks at {A} for a long time. He serves you. He does not forgive you. >> food+6; morale-4
+
+@detroit_line | loc=factory,city st=MI
+An old line worker still clocks in. He fixes one thing a day that the machines break. "Drives 'em nuts," he says.
+- Let him look at {V} :: He puts his ear to the hood, taps twice, and it is ten years younger. >> engine+35; transmission+30; morale+6
+- Work a shift with him ?eng5 :: He shows you the trick with the wrench. Everyone who learns it was shown by someone. >> bp; engine+15; time+5; morale+7 || You break the thing he was going to fix tomorrow. He is thrilled. >> time+5; morale+5
+
+@ohio | loc=road st=OH
+Ohio.
+- Keep driving :: Still Ohio. >> stress+2; miles+10
+- Say something nice about it ?lea4 :: "The sunsets," {A} says, and they are, honestly, they really are. >> morale+7 || Nobody can think of anything. >> morale+4; stress+1
+
+@nebraska | loc=road st=NE,KS
+There has not been a curve in the road for two hours. {A} has started describing the scenery out loud, and it is all the same word.
+- Let {A} drive :: {A} turns the wheel slightly, for fun. Everyone screams. Best moment of the day. >> morale+7; stress-3
+- Nap in shifts :: Flat, straight, and safe as a hallway. >> fatigue-16
+
+@coal_town | loc=town,road st=WV,PA,KY
+The old mine is lit up again. Machines go in empty and come out empty. "They're not digging for anything," a miner says. "They just miss it."
+- Go in and look ?per7 :: Somebody left a rail cart of batteries by the old lunchroom. >> battery+4; copper+8; steel+8; stress+5 || Something down there still digs. >> hunt:chain_badger*3
+- Share a lunch pail :: He gives you half of a good sandwich and a lump of coal, for luck. >> food+4; morale+7; flag:coal
+
+@amish | loc=road,farm st=PA,OH,IN
+A man in a straw hat considers {V}. "We told you," he says, not unkindly.
+- "You did" :: He nods. His daughters load your car with bread until it squeaks. >> food+45; morale+9
+- Trade [res:steel6] :: Handmade hinges, a wheel of cheese, and a barn cat who is not included. >> food+30; suspension+20; morale+4
+
+@turnpike | loc=road st=PA
+The Pennsylvania Turnpike. The machines have kept the tolls exactly the same, and somehow that is the most evil thing they have done.
+- Pay it [res:scrip38] :: The road ahead is, to be fair, still under construction. >> miles+30; alert-10
+- Take the back roads :: Every hill has a church, a bar, and a deer. Only one of the deer is real. >> time+2; morale+5; stress-3
+- Blow through ?agi7 :: You are, on paper, the most wanted wagon in the Commonwealth. >> miles+40; alert+15; morale+8 || The gate arm wins. >> windows-24; radiator-12; alert+15
+
+@yinz | loc=place,road st=PA noflag=yinz
+"Yinz goin' to Rybot's?" The woman at the counter has a black and gold scarf and a shotgun. "He owes me a casserole dish."
+- Promise to return it :: She gives you a casserole to put in it. The dish problem has doubled. >> food+16; morale+8; flag:yinz; flag:casserole; rybot+5
+
+@ny_pizza | loc=road,city prof=pizza
+{A} goes still. "Somebody is burning a crust," {A} says. "Four miles. That way."
+- Follow {A}'s nose :: Six people in a basement with a brick oven and no idea. {A} takes over. You leave with nine pies and a standing ovation. >> food+34; morale+14; scrip+20; time+2
+- We don't have time :: {A} says nothing until Thursday. >> morale:A-12
+
+@mechanic_ear | loc=road prof=mechanic
+{A} holds up a hand. "Shh. Hear that?" Nobody hears that. "Exactly," says {A}, and pulls over.
+- Trust {A} :: It would have been the transmission. It would have been tonight. >> transmission+25; engine+8; morale+4
+- Keep going :: {A} was right. {A} is unbearable about it. >> transmission-28; stress+4
+
+@doc_choice | loc=place,camp prof=doctor
+A family of three, all fevered. {A} counts pills with their eyes, then looks at you.
+- Give them what they need [res:medicine3] :: {A} sleeps well for the first time since Nevada. >> morale+13; stress:A-16; flag:kindness; scrip+20
+- Half [res:medicine1] :: {A} does the arithmetic of who. Nobody asks. >> morale-3; stress:A+10
+- We can't :: {A} walks to the car and sits in it. >> morale-12; stress:A+18
+
+@nurse_night | loc=camp prof=nurse
+{A} has quietly been checking everyone's pulse while they sleep. "Habit," {A} says.
+- Let {A} teach a class :: Now everyone can wrap a wound. {B} faints, but learns. >> hp+8; bandages+3; morale+6
+- Make {A} sleep :: {A} sleeps eleven hours. You check {A}'s pulse. >> fatigue:A-40; stress:A-14; rel+8
+
+@spark | loc=industrial,city,road prof=electrician
+{A} looks at a dead substation like some people look at puppies.
+- "Ten minutes" ?eng6 :: Six blocks of streetlights come on. Someone, somewhere, cheers. {V} leaves fully charged. >> battery+3; cells+16; copper+6; morale+9; alert+6 || Six blocks of streetlights come on, then off, then {A}. >> hp:A-18; copper+4
+- "No" :: {A} waves goodbye to it. >> morale:A-4
+
+@carpenter_church | loc=town,settlement prof=carpenter
+The church roof is half gone and they are holding the service anyway, under umbrellas.
+- {A} fixes it [res:scrap8] :: By dusk it is a roof. {A} signs a beam where nobody will see it. >> morale+13; food+24; time+5; flag:kindness
+- Point out which beams will fall first :: They move the piano. That is something. >> morale+3
+
+@vet_statue | loc=town,park,military prof=veteran
+{A} stops at a memorial. Somebody has added new names in marker. A lot of them.
+- Give {A} a minute :: {A} adds two. >> stress:A-14; morale:A+6; time+1
+- Stand with {A} :: Nobody says anything. That is the whole ceremony. >> stress-8; morale+5; rel+8
+
+@hunter_track | loc=road,park,camp prof=hunter
+{A} kneels. "Three wolves. One limps. They passed an hour ago, and they are tired."
+- Track them :: Downwind, uphill, their backs to you. >> hunt:razor_wolf*3
+- Track where they came from :: A charging den, unguarded, with the good batteries. >> battery+3; servo+3; copper+4; morale+3
+
+@hacker | loc=city,lab,mall,industrial prof=programmer
+{A} finds a kiosk with a debug port and a look in their eye.
+- Let {A} in ?int6 :: Every camera in the county now shows the same loop of a golden retriever. >> alert-35; rp+20; morale+9 || {A} hits enter. Every siren in the county hits enter back. >> alert+18; hunt:infantry*2
+- Just check the weather :: Clear until Thursday. {A} is visibly disappointed. >> alert-4; morale+1
+
+@farmer_soil | loc=farm,road prof=farmer
+{A} tastes the dirt. Actually tastes it. "Potatoes," says {A}. "Somebody left in a hurry."
+- Dig :: Two hundred pounds, minus what you can carry, minus what {B} ate raw on a bet. >> food+55; fatigue+10; time+2; morale+5
+- Take the topsoil :: {A} fills a coffee can. For later. >> flag:seeds; morale:A+8
+
+@chef_feast | loc=camp prof=chef
+{A} has been saving something in a jar since California. "Tonight," {A} says, and lights the good stove.
+- Clear the evening [res:food8] :: Nobody can name what it was. Nobody speaks. {B} licks the lid. >> morale+18; stress-14
+- Save it for Pennsylvania :: {A} wraps the jar back up. "It'll keep," {A} says. >> flag:chefjar; morale+3
+
+@teacher_kids | loc=settlement,town prof=teacher
+Eleven kids, one chalkboard, nobody who knows long division. They all look at {A}.
+- One lesson :: {A} does fractions with a pie. An actual pie. >> morale+12; time+2; food+8; flag:kindness; stress:A-12
+- Leave them the workbook :: {A} writes answers in the back, then erases three so they have to try. >> morale+6
+
+@trucker_cb | loc=road prof=trucker
+{A} picks up the CB, says eleven words nobody understands, and a voice says "ten-four, sweetheart."
+- What did they say? :: There is a convoy going your way. Forty miles behind a wall of steel, for free. >> miles+40; alert-8; morale+7; stress-6
+- Ask for a tow and a tune-up [res:scrip15] :: They do it at sixty miles an hour. >> engine+15; tires+20; fuel+6
+
+@scientist_bug | loc=road,camp,lab prof=scientist
+{A} has a recycling beetle in a jar. It has a name now. The name is Dr. Beetle.
+- Dissect :: "He would have wanted this," says {A}, not looking up. >> rp+26; morale:A-3
+- Observe :: It sorts the trash in the car by material, weight, and year. {A} takes notes for hours. >> rp+15; scrap+6; plastic+4; morale+5
+
+@builder_block | loc=road prof=builder
+Four overturned semis across all lanes. {A} cracks their knuckles and walks around it once. "Pull that one," says {A}.
+- Pull that one :: The whole thing opens like a gate. {A} does not even watch. >> morale+7; steel+10; rubber+4
+- Are you sure :: {A} is sure. {A} charges you for asking. >> morale+4; steel+6
+
+@cop_stop | loc=road prof=police
+A patrol hound signals you to pull over. {A} gets out, adjusts a belt that has nothing on it, and walks up slow.
+- Let {A} handle it ?lea6 :: "Do you know why I stopped YOU?" says {A}. The hound does not. It leaves with a warning. >> alert-15; morale+11 || It asks for {A}'s badge number. {A} has to think too long. >> hunt:patrol_hound*3
+- Gun it while it is confused :: {A} dives through the window. Impressive, really. >> hp:A-6; morale+5; tires-5
+
+@gamer_arcade | loc=mall,city prof=gamer
+An arcade. One cabinet still on. The high score is 999,990. {A} puts down their bag.
+- Let {A} cook :: Two hours. 1,000,000. Every machine in the building dispenses tickets and, for some reason, a sentry drone surrenders. >> flag:gamerking; morale:A+25; circuit+6; optic+1; recruited+1; time+2
+- We have to go :: {A} leaves the bag. {A} comes back for the bag. {A} looks at the screen once. >> morale:A-10
+
+@pizza_guarantee | loc=road,camp prof=pizza time=night
+A house, lights on, forty miles from anything. {A} squints at the number. "I've been here," says {A}. "They tip."
+- Knock :: They have been waiting since 2046. They tip four hundred percent. >> scrip+65; food+10; morale+8
+
+@optimist_wall | loc=camp trait=optimist
+{A} says it could be worse. {B} asks how. {A} thinks about it for a really long time.
+- Wait for the answer :: "Could be raining," says {A}. It starts raining. Everyone loses it. >> morale+10; stress-9
+- Change the subject :: {A} is still thinking about it at breakfast. >> morale+2
+
+@grump_gift | loc=camp trait=grump
+{A} complained about the seat springs for nine hundred miles. This morning every seat has a new cushion. {A} denies everything.
+- Say nothing :: {A} catches you smiling and says the coffee is bad. >> morale+9; stress-6
+- Thank {A} out loud :: "Shut up," says {A}, pinker than usual. >> morale+6; morale:A+5
+
+@joker_bomb | loc=road trait=joker
+{A} has hidden an air horn somewhere in the car. It has gone off four times. Everyone is one honk from murder.
+- Find it ?per6 :: It was in {B}'s hat. {B} knew. >> morale+6; stress-4; i_decoy+1 || It goes off again as you cross a patrol route. >> alert+10; stress+8
+- Use it :: Mounted on the fender, it scares off anything smaller than a deer. >> flag:airhorn; morale+5; alert-4
+
+@loner_leaves | loc=camp trait=loner stress>55
+{A}'s blanket is folded and {A} is gone. The tracks go up the ridge.
+- Go after them ?sur5 :: {A} is watching the sunrise. "I was coming back," says {A}. You sit down anyway. >> stress:A-22; morale:A+10; rel+8 || You get lost. {A} finds you. It breaks the ice. >> time+2; stress:A-14; rel+6
+- Wait :: {A} is back by noon with a rabbit and no explanation. >> food+6; stress:A-15; time+3
+
+@caretaker_break | loc=camp trait=caretaker
+{A} has mended everyone's socks, made everyone's tea, and is now crying behind the car over a spoon.
+- Take everything off {A}'s hands for a day :: {A} sleeps through lunch. Someone else burns it. >> stress:A-30; morale:A+14; fatigue:A-25
+- Sit with {A} :: It was never about the spoon. >> stress:A-18; rel+14
+
+@hothead_fight | loc=place trait=hothead
+A Rust King says something about {A}'s mother. {A} is already taking their jacket off.
+- Hold {A} back ?str5 :: You all leave with your teeth. >> stress:A+8 || {A} drags you into it. >> hp:A-10; hp:B-8; scrip+15; morale+3
+- Let {A} go :: One punch. The Rust King's friends applaud. They were tired of him too. >> hp:A-7; scrip+30; morale+8; flag:rustrespect
+
+@planner_binder | loc=camp trait=planner
+{A} has a binder. The binder has tabs. One tab is labeled "IF {B} DIES."
+- Read it :: It is three pages of things {A} would miss. {A} wishes you had asked first. >> rel+16; morale+6
+- Never open it :: But now you all know about the binder. >> stress+3; food+5
+
+@daredevil_jump | loc=road trait=daredevil
+A broken overpass. A ramp, basically. {A} looks at the ramp. {A} looks at you.
+- "Do it" ?agi7 :: Four seconds in the air. {A} says one word, the whole time, and the word is "yes." >> miles+30; morale+17; suspension-15; stress-4 || Three and a half seconds in the air. >> suspension-38; tires-20; hp-12; morale+4
+- "No" :: "It would have been so good," {A} says, every day, for the rest of the trip. >> morale:A-6
+
+@nervous_right | loc=road trait=nervous
+{A} wants to stop. {A} cannot say why. {A} has said this eleven times this week.
+- Stop :: The mortar lands exactly where you would have been. Everyone looks at {A}. >> morale:A+18; stress+6; alert-3
+- Drive on :: The mortar lands exactly where you are. >> body-24; hp-10; stress+10; morale:A-6
+
+@low_fuel | loc=road fuel<5
+The needle is under the E. The needle is resting.
+- Coast downhill ?agi5 :: Four miles, silent as a church. There is a tractor at the bottom with half a tank. >> fuel+7; miles+4; morale+5 || Two miles, then a hill. >> fatigue+12; miles+2
+- Flag down a hauler ?lea5 :: "Been there," he says. He will not take money. >> fuel+8; morale+6 || Nobody stops. You would not either. >> time+3; stress+5
+- Send {A} walking with a can :: Six hours. {A} comes back with four gallons and a new personality. >> fuel+4; time+6; fatigue:A+30
+
+@low_food | loc=road,camp food<14
+Dinner is four crackers and the idea of soup.
+- Boil a belt :: "It's not the worst thing you've made," {B} tells {A}. >> food+3; morale-3
+- Knock on a door ?lea6 :: They have six kids and nothing, and they fill your pot. >> food+18; morale+5 || They have six kids and nothing. You leave them two of the crackers. >> food-1; morale+3; flag:kindness
+- Hunt for real, all night :: Something with fur, eventually. >> food+22; fatigue+20; ammo_light-8
+
+@thief | loc=camp time=night
+Someone thin is going through your cooler by flashlight. They have not seen you yet.
+- Talk ?lea5 :: Her name is Odette. She puts back all of it except one can, and looks at the can. You say keep it. >> morale+5; stress+2; recruit || She bolts with the bread. >> food-10; stress+4
+- Tackle them ?str6 :: It is a raccoon. A regular raccoon. With a flashlight. >> morale+9; battery+1 || It is a raccoon, and it has a knife. >> hp:rand-9; morale+6
+- Let them take it :: In the morning there is a jar of nails where the food was. >> food-9; scrap+6; morale+2
+
+@roof_rider | loc=road wx=clear,cloudy,rain
+A surveillance crow has been riding on the roof since the last town. It might be asleep.
+- Catch it ?agi6 :: You wrap it in {A}'s jacket and pull the uplink. It seems relieved. >> optic+1; sensor+1; alert-8; rp+6 || It was not asleep. >> alert+14; windows-6
+- Let it sleep :: It leaves at dusk. It reports nothing. You will never know why. >> alert-6; morale+3
+- Brake hard :: Thump. >> sensor+1; morale+3; tires-3
+
+@parade | loc=town,suburb,city time=day
+Street sweepers and mail carts in two neat rows. It is Founders' Day, according to them. A tuba plays itself.
+- Join the parade ?agi5 :: Nobody questions a wagon in a parade. You ride it clear across town. >> miles+15; alert-12; morale+10 || You are asked for your permit. >> hunt:riot_drummer*1; alert+6
+- Rob the empty side of town :: They are all at the parade. >> food+14; circuit+4; scrip+18; battery+2; depl+30
+
+@robot_kid | loc=suburb,mall,road
+A very small robot with a very large backpack. "Have you seen my human?" it asks. "She is this tall. She was this tall."
+- Help look ?per7 :: She is this tall now. She is running. You have never heard a servo make that sound. >> morale+20; stress-12; food+15; rybot+8; flag:robotfriends || You find the house. Nobody has been there in years. It thanks you, and sits down on the step to wait. >> morale-6; stress+3; flag:robotfriends
+- Take it with you :: "Just until we find her," it says. It is a very good lookout. >> flag:backpackbot; recruited+1; morale+7; rybot+6
+- Point it toward the nearest settlement :: It holds up traffic to cross the road properly. >> morale+3
+
+@backpack_scout | loc=road,camp flag=backpackbot
+The little robot tugs your sleeve. "There is a bad one," it says. "I told it we were not home."
+- Thank it very seriously :: It adds this to its list of jobs. >> alert-16; morale+7; stress-4
+- Ask what it looked like ?int5 :: It draws it in crayon, with every joint labeled. >> rp+20; morale+5 || It draws you. It is a good likeness. >> morale+8
+
+@unit7_talk | loc=camp flag=unit7
+Unit 7 has been standing watch for nine nights and has a question. "What do you do," it says, "with the feeling after?"
+- "You sit with it" :: It sits. It is not built to sit. It does it anyway. >> morale+7; stress-6; rybot+5; flag:unit7friend
+- "What feeling?" ?med5 :: It describes it exactly. {A} says, "That's just being alive, buddy." >> morale+9; stress-7; flag:unit7friend || "Never mind," says Unit 7. >> morale-2
+
+@unit7_stand | loc=road flag=unit7friend day>11 alert>14
+Six gunners in the road. Unit 7 climbs down off the bumper. "I would like to use it again," it says. "The free will."
+- Let it go :: It walks up to them, alone, and talks for twenty minutes. Then five of them put down their guns. The sixth one does not, but it is outvoted. >> alert-40; morale+12; ammo_heavy+24; rybot+8; flag:robotunion
+- "Not alone" :: You get out too. All of you. >> hunt:heavy_gunner*2; morale+10; flag:robotunion
+
+@birthday | loc=camp,road day>4
+It is {A}'s birthday. {A} has mentioned it, casually, nine times.
+- Surprise party [res:food6] :: One candle, one cupcake-shaped object, every voice off-key. >> morale+10; morale:A+16; stress-7
+- Pretend you forgot, then surprise party ?lea5 :: The look on {A}'s face was worth the whole day of {A} being unbearable. >> morale+15; rel+8; stress-8 || {A} went to bed early. The cake is right there. >> morale:A-14; rel-6
+- Actually forget :: "It's fine," says {A}. >> morale:A-16
+
+@letter | loc=road,town,rest
+A mail truck on its side, letters blowing all over the highway. One is addressed to {A}.
+- Read it :: It is from someone who did not expect it to get there. It got there. >> stress:A-15; morale:A+18
+- Deliver what you can :: Eleven doors. Four of them open. >> time+3; morale+11; scrip+18; food+9; flag:kindness
+- Burn them for warmth :: {A} saves theirs from the fire. {A} does not look at you. >> morale-7; fatigue-4
+
+@graffiti | loc=city,road,industrial
+Someone is painting eyes on every kiosk, crossed out. The paint is still wet.
+- Find the painter ?per5 :: She is seventy-four. She gives you a can and a wall. >> morale+10; stress-8; flag:painter || You find paint on your bumper. It says HANG IN THERE. >> morale+6
+- Paint {V} :: Flames. Obviously flames. >> morale+8; flag:flames; body+3
+
+@collector | loc=none later=1
+Headlights, high up, six of them, behind you. A voice like a folded letter: "THIS IS THE COLLECTOR. YOU HAVE AN OUTSTANDING BALANCE."
+- Fight it :: It unfolds. There are jars on its back, and there are lights in the jars. >> boss:boss_collector
+- Run ?agi8 :: {V} does ninety, somehow, in third gear. Behind you a pen scratches something down. >> tires-14; engine-8; stress+12; allfuel-2 || It keeps the bumper. It says it will apply it to the balance. >> body-26; tires-20; hp-9; stress+16
+- Drop cargo to slow it [res:scrap10] :: It cannot help itself. It has to count it. >> stress+7; alert+4
+- Ask for an itemized bill ?int7 :: "...ONE MOMENT," it says. It is still itemizing when you cross the county line. >> morale+10; collector+40; alert-5 || "GLADLY," it says. It has one ready. >> hp:rand-16; stress+10; scrip-25
+
+@rybot_package | loc=road,place day>7 noflag=rypkg
+A courier drone, badly painted black and gold, hits the windshield. It has a box taped to it: FROM RYBOT. DO NOT SHAKE.
+- Open it :: Socks, a hand-drawn map, a blueprint on a pizza box, and a note: "road trip!!!" >> bp; morale+13; alert-8; flag:rypkg; rybot+4
+- Shake it :: It was a snow globe. It still is, mostly. The socks are fine. >> morale+9; flag:rypkg; bp
+
+@crop_circle | loc=farm,road bio=farmland,plains
+A pattern in the wheat, half a mile across, perfectly drawn. From the roof you can read it. It says HELP US. It is signed by a harvester.
+- Answer it ?int6 :: You drive OK into the next field. In the morning the harvester has gone, and left the good fuel. >> fuel+16; morale+9; rybot+5; flag:robotfriends || You drive OX. Close enough. >> fuel+7; morale+6
+- It is bait :: Maybe. You will think about it. >> stress+4
+
+@moonshine | loc=road,farm bio=appalachia,south
+Two brothers, one still. "Runs in the car or runs in you," says the older one. "Don't mix up the jugs."
+- Buy car jugs [res:scrip14] :: {V} burns blue and hums. >> fuel+13; engine-3; morale+2
+- Buy the other kind [res:scrip10] :: {A} sings for two hours. {B} harmonizes. Something in the woods joins on bass. >> stress-16; morale+10; fatigue+10
+- Ask for the recipe ?eng6 :: It is all in the copper. >> fuel+6; copper+5; bp; morale+3 || "Family secret," they say together. >> morale+1
+
+@bear | loc=camp,park,road bio=mountain,appalachia
+A bear. A regular bear. It has won, actually, all things considered.
+- Give it the fish [res:food8] :: It eats, burps, and escorts you for a mile. Nothing mechanical comes near. >> alert-12; morale+9
+- Stand very tall ?str6 :: Mutual respect is established. >> morale+7; stress+4 || The bear is taller. >> hp:A-22; stress+10
+- Get in the car :: The bear also gets on the car. >> body-14; windows-10; morale+3; stress+6
+
+@whale_road | loc=road st=TX,KS,OK,NE,SD
+On the horizon the strider walks, north to south, slow as weather. It has been walking since before you started. It has never once looked down.
+- Watch it go :: You feel, for a moment, like something that lives in grass. >> stress+4; rp+10; morale+2
+- Follow in its tracks :: Nothing dares go near its road. For fifty miles, neither does trouble. >> miles+30; alert-14; stress+6
+
+@family_van | loc=road
+A minivan going west. Going the wrong way. You roll your windows down at the same time. "Don't," you both say.
+- Compare notes :: They tell you what is ahead. You tell them. You each take a minute. >> alert-16; morale+3; stress+2; miles+10
+- Trade [res:water12] :: Water for wheels. Everybody a little better off. >> rubber+7; ammo_shell+10; morale+4
+- Convince them to turn around ?lea8 :: Two cars now, for a day, until their exit. The kids wave until you cannot see them. >> morale+15; flag:kindness; stress-7 || "We've got family out there," the dad says. So did everyone. >> morale-3
+
+@bunker_board | loc=bunker
+Fourteen people have been underground for three years and have only one board game. The board has been banned. They would like news of outside.
+- Tell them the truth :: They are quiet, and then somebody opens the hatch to see. >> morale+8; food+24; water+20; time+1
+- Trade them a deck of cards [res:scrip2] :: You have never seen adults cry over a jack of diamonds. >> ammo_heavy+18; medicine+3; food+14; morale+7
+- Arbitrate ?int6 :: You CAN build a hotel there. You have to leave quickly. >> morale+9; battery+3 || The bunker is now two bunkers. >> morale+3; stress+4
+
+@vault_door | loc=bunker,military
+The keypad wants a six-digit code. Someone has scratched into the steel: IT'S HER BIRTHDAY YOU IDIOT.
+- Think like an idiot ?int7 :: There is a photo on the desk with a date on the back. The door opens on a room nobody robbed. >> ammo_heavy+24; cells+18; medicine+4; titanium+4 || Three tries. The lights go red. >> hunt:shield_unit*2
+- Torch it [res:fuel4] :: Two hours, one hole. >> time+2; ammo_heavy+14; cells+10; steel+8; alert+8
+
+@observatory | loc=park,lab,road bio=mountain,canyon,desert time=night
+The telescope still tracks. The astronomer never went home. "Look," she says, "Saturn doesn't know."
+- Look :: It does not know. It is just hanging there, ridiculous, perfect. >> stress-14; morale+12; time+1
+- Ask what she has seen down here ?int5 :: She logs every machine light by habit. You leave with a chart of their nights. >> alert-22; rp+18; morale+4 || She logs only stars. She says it like an apology. >> stress-7
+
+@water_tower | loc=town,farm,plains
+The tower says WELCOME TO, and then a hole.
+- Climb and tap it ?agi6 :: Sweet, cold, old water. >> water+40; morale+4 || The ladder was load-bearing for exactly nobody. >> cond:A=fracture; water+14
+- Fill from the leak :: Slow and brown. >> dirty_water+34; time+1
+
+@swap_meet | loc=mall,rest,settlement,town time=day
+A swap meet in a parking lot. A man is selling one ski. A woman is selling the other ski. They are not speaking.
+- Reunite the skis [res:scrip16] :: They look at the pair on your roof. They look at each other. You did that. >> morale+12; flag:skis; plastic+3
+- Buy junk [res:scrip12] :: Most of it is junk. >> scrap+14; circuit+3; copper+4; part
+- Sell stories ?lea5 :: Your trip is worth a hat full. >> scrip+35; morale+5 || Everyone here has a trip. >> scrip+6
+
+@silent_town | loc=town,suburb alert>14
+Nobody speaks here. They write on slates. THEY LISTEN. A child has drawn you and put an X where your muffler is.
+- Fix the muffler here ?eng5 :: Everyone helps, without a sound. {V} leaves like a rumor. >> alert-20; morale+4; time+2 || You drop the wrench. Every slate in town says the same word. >> alert+14; hunt:recon_hound*3
+- Coast out in neutral :: They wave without moving the air. >> stress+4; alert-6
+
+@bell | loc=town,city,settlement time=day
+They ring the church bell once a day, on purpose, so the machines come to the church, where the townspeople are not.
+- Help with the ambush :: You are given a rooftop and a sandwich. >> hunt:razor_wolf*3; food+6; morale+5
+- Ring it for them ?str5 :: One long note, twelve seconds. {A} grins like a kid. >> morale+7; scrip+15 || It rings you. >> cond:A=concussion; morale+5
+- Slip through while they are busy :: Good neighbors, these. >> alert-10; miles+8
+
+@museum | loc=city,lab
+The robot exhibit at the science museum was never connected to anything. It is a big rubber dinosaur. It roars at you, on a timer, bravely.
+- Let it have this one :: You scream. It roars again. Everyone wins. >> morale+9; stress-6
+- Gift shop :: Astronaut ice cream and a working soldering kit. >> food+6; circuit+5; copper+3; morale+5
+- Take the pneumatics ?eng5 :: It bows its head as the air goes out. >> hydraulic+3; rubber+5; morale-3 || The tail whips. >> hp:A-10; hydraulic+1
+
+@ice_cream | loc=road,suburb,town wx=heat,clear
+An ice cream truck, playing its song a half step flat, at walking speed, with no driver.
+- Chase it :: You are nine. All of you are nine. >> food+7; morale+13; stress-9; fatigue+5
+- It has never sold anything good ?per6 :: You are right. You pull its fuse from behind and it slumps into a hedge. >> battery+2; motor+2; cells+8; morale+3 || It speeds up. It has a flamethrower. Of course it has a flamethrower. >> hp:rand-16; body-10; stress+9
+
+@wolf_pup | loc=park,road,camp bio=mountain,appalachia,plains
+A razor wolf the size of a loaf of bread. It growls. It falls over.
+- Keep it :: It bites everything, equally, with love. >> flag:pup; morale+13; rubber-2; recruited+1
+- Leave it before its mother comes ?per5 :: You are fifty yards off when you hear her. She sniffs where you stood, and lets it go. >> stress+7; morale+4 || Too late. >> hunt:razor_wolf*2
+- Parts :: Small parts. >> servo+2; processor+1; morale-15; flag:cruel
+
+@pup_grows | loc=camp,road flag=pup day>10
+The pup is the size of a dog now. It brought you something it caught. It is a surveillance crow, still mostly working. It is so proud.
+- Good dog :: Its whole back half wags. It sleeps across everybody's feet. >> morale+11; optic+1; sensor+1; alert-10; stress-6
+
+@scam | loc=road,rest
+"Hello, this is regarding your vehicle's extended warranty." It is a robot in a tie. It walked here.
+- Hear it out ?int5 :: You read the contract. You find the clause. It has to replace your radiator. >> radiator+60; engine+15; morale+9 || You own a timeshare now. >> scrip-22; morale+4
+- Slam the door :: It says it understands, and that it will try again. >> later:scam2@60; stress+1
+
+@scam2 | loc=road,camp later=1
+"Hello, this is regarding your vehicle's extended warranty." It has walked two hundred miles. Its feet are worn down to the brackets.
+- Buy the warranty [res:scrip18] :: It has never made a sale before. It does not know what to do with its hands. >> engine+30; transmission+30; tires+20; morale+10; flag:robotfriends
+- Give it new shoes [res:rubber2] :: "This is not on my script," it says, and stands there a while. >> morale+9; rybot+6; flag:robotfriends
+- No :: "Third time's the charm," it says, limping off. >> morale-2
+
+@hail | loc=road wx=storm bio=plains,farmland,industrial
+Hail the size of doorknobs. Then you see that they are doorknobs. A hardware store went up in the storm.
+- Shelter under an overpass :: You also collect about sixty doorknobs. >> ammo_scrap+24; copper+6; time+1; morale+3
+- Drive through it :: {V} will never close quietly again. >> windows-26; body-16; ammo_scrap+16; stress+6
+
+@reactor | loc=industrial,road,city
+The cooling towers are still steaming. A lone technician waves both arms from the catwalk. "CAN ANY OF YOU READ A GAUGE?"
+- Read the gauge ?int7 :: You read it, he turns it, and the county gets to keep being a county. >> cells+24; power_core+1; morale+13; flag:kindness || You read it. You read it wrong. You both get the other valve in time. >> hp-7; cells+10; stress+10
+- Drive. Drive now :: In the mirror, he is still waving. >> stress+12; morale-9; miles+10
+
+@tin_choir | loc=park,road,settlement time=night
+A choir of broken service robots sings in a drained reservoir. They do not know any songs. They are making one up.
+- Listen :: It is not good. It is, however, about you. >> morale+9; stress-9; rybot+3
+- Teach them one ?lea5 :: Row, row, row your boat. In a round. In the dark. For an hour. >> morale+16; flag:robotfriends; rybot+7; stress-10 || {A} is flat. They match {A} exactly. >> morale+10
+
+@hoa_offer | loc=road,place day>12 alert>20 noflag=hoaoffer
+A kiosk you did not pass before is now in front of you. "SETTLEMENT OFFER," it says. "SURRENDER THE UNIT KNOWN AS RYBOT. RECEIVE: ONE (1) HOUSE. POOL ACCESS."
+- Refuse :: "NOTED," it says, and its light goes from amber to red. >> flag:hoaoffer; alert+14; rybot+15; morale+10
+- Ask about the pool ?int6 :: It talks about the pool for far too long. You learn a great deal about where it lives. >> flag:hoaoffer; flag:lore_pool; rp+26 || "MEMBERS ONLY," it says. >> flag:hoaoffer
+- Say you will think about it :: You feel it writing that down. >> flag:hoaoffer; flag:hoamaybe; alert-25; morale-6; rybot-10
+
+@mirror_party | loc=road w=.7 day>8
+A wagon coming the other way, wood panels, five people. They look like you. They look exactly like you. They look tired.
+- Wave :: They wave. The one who looks like {A} is crying. >> stress+8; morale+2
+- Do not make eye contact :: Good. Good. Keep driving. >> stress+5
+- Flash your lights ?per7 :: They flash back in a pattern. {B} writes it down. It is a warning about a bridge, and it is right. >> miles+10; alert-14; stress+6; morale+5 || They flash back. It does not mean anything. That is worse. >> stress+9
+
+@census | loc=suburb,town,road
+A census drone. "HOW MANY HUMANS IN THIS HOUSEHOLD?" It has a clipboard and hope.
+- "None. We're appliances" ?lea6 :: "THANK YOU, APPLIANCES." It files you under kitchen. >> alert-24; morale+10 || "WHAT KIND?" it asks. You all say different ones. >> alert+8; morale+5
+- Answer honestly :: It counts you. It seems glad there are some. >> alert+7; morale+2
+- Fill in {M} too :: It pauses. "PRESENT," it writes. >> morale+9; stress-5
+
+@stray_dog | loc=place,road,camp noflag=dog
+A dog. A real dog, brown, one ear up. He has a collar that says KEVIN.
+- Kevin is ours now :: He takes the front seat. {A} is in the back now. >> flag:dog; morale+16; stress-10
+- Find his people ?per7 :: You find them. The boy does not let go of his neck. They do not have much and they give you all of it. >> morale+15; food+18; fuel+5; flag:kindness || Nobody. So: Kevin is yours now. >> flag:dog; morale+16
+
+@dog_and_truck | loc=road flag=dog,kevin
+Air horn. It is the delivery truck. It has seen the collar. It has FOUND KEVIN.
+- Let them meet :: It has been carrying a bag of kibble since 2041. Kevin puts both paws on its bumper. Nobody in the car is okay. >> morale+25; stress-18; food+10; flag:kevintruck; rybot+8
+
+@dog_alert | loc=camp flag=dog time=night
+Kevin's ear goes up. Just the one.
+- Trust the ear :: You are packed and rolling before the first red eye clears the ridge. >> alert-6; morale+5; fatigue+6
+- Set an ambush :: He points like he was born to it. >> hunt:razor_wolf*2
+
+@sunset | loc=road wx=clear,cloudy
+The whole sky goes the color of a peach. Somebody turns off the radio without being asked.
+- Pull over :: You sit on the hood until it is done. >> stress-10; morale+8; time+1
+- Drive into it :: Wrong direction, but only for a minute. >> morale+6; stress-6
+
+@last_night | loc=camp st=PA day>8 noflag=lastnight
+Tomorrow, maybe. Nobody is asleep, and nobody is saying so.
+- Go around the fire, one thing each :: {A} says "the quarry." {B} says "all of it." >> morale+16; stress-16; rel+10; flag:lastnight
+- Check the weapons one more time ?eng5 :: {W} is the cleanest it has been since the garage. >> morale+6; rp+10; flag:lastnight || You take it apart. You have one screw left over. >> stress+5; flag:lastnight
+- Radio Rybot :: "Can't sleep either," he says. "I vacuumed." >> morale+11; stress-9; rybot+6; flag:lastnight
+
+@potholes | loc=road
+A repair crab is filling potholes, alone, at the end of a four-hundred-mile stretch of filled potholes.
+- Bring it some water, or oil, or something ?eng4 :: You grease its joints. It does the rest of your road first. >> suspension+18; tires+8; morale+7; miles+10 || It accepts the water. It does not need water. It keeps the cup. >> morale+6
+- Harvest it :: The road is bad after that. >> steel+4; servo+3; suspension-6; morale-4
+
+@jump_scare | loc=road,rest time=night
+The restroom hand dryer turns on by itself. In the dark. While {A} is in there.
+- Laugh :: {A} comes out with dry hands and a new fear. >> morale+7; stress:A+4
+- Check on {A} ?per4 :: {A} was already making friends with it. It is a very lonely hand dryer. >> morale+5; copper+2 || {A} punches it. It punches back, warmly. >> hp:A-3; morale+6
+
+@auction | loc=farm,settlement,military day>5
+A silent auction. It is silent because the auctioneer is a mannequin. The lot tonight is somebody's life's work.
+- Bid high [res:scrip70] :: Superb machining, one owner, sadly missed. >> part:gyro_stock; bp; rare_component+1
+- Bid low [res:scrip25] ?lea6 :: Nobody else showed up. >> part; optic+1; titanium+2 || Somebody else showed up. You get a lamp. >> glass+3; copper+2
+- Look, don't touch :: You learn a bit from looking. >> rp+10
+
+@bar_fight | loc=settlement,town,city time=night
+A bar with a pulse. {A} has been bet they cannot beat the arm-wrestling machine. It is an actual machine.
+- Back {A} [res:scrip15] ?str7 :: It taps the table twice. It has manners. >> scrip+60; morale+10; servo+1 || {A}'s arm makes a sound like celery. >> cond:A=fracture; morale+3
+- Distract it ?int5 :: You ask it what it dreams about. It has to think, and {A} wins. >> scrip+35; morale+7 || "WINNING," it says. >> scrip-12
+
+@tarot | loc=settlement,rest,road
+A fortune teller in a photo booth. She turns over a card with your car on it.
+- Ask about the road :: "East," she says. You all laugh. She does not. "Not the way you came in, though. The other door." >> alert-12; miles+12; stress+2; flag:otherdoor
+- Ask who doesn't make it ?lea7 :: "Nobody asks that and wants to know," she says. She gives {A} a hug and will not say why. >> stress+7; morale:A+8; medicine+2 || She tells you. >> stress+16; morale-6
+- Ask about Rybot :: She laughs so hard she has to hold the wall. >> morale+9; rybot+3
+
+@balloon_ride | loc=farm,park,plains wx=clear
+A man, a basket, and a patchwork balloon. "I've never had a machine come after it," he says. "I think they think it's a cloud."
+- Go up :: You can see the road you came on. All of it. It is so long. >> morale+13; stress-9; alert-18; time+1
+- Trade for the silk [res:fuel5] :: It makes the best tarp there ever was. >> plastic+8; morale+3; copper+3
+
+@heavy_load | loc=road veh=rv,school_bus
+Every bump sounds like a kitchen falling downstairs. Twelve cars' worth of machines can hear you.
+- Pad everything ?eng5 :: Blankets, tape, {A}'s whole wardrobe. >> alert-14; time+1 || You pad {A} by accident. >> time+2; morale+4
+- Lean into it :: You become a parade. Things get out of the way of parades. >> alert+8; morale+7
+
+@bus_kids | loc=road,town veh=school_bus
+Eight kids are standing at a bus stop, with backpacks, in the rain. They have been doing it every day, just in case.
+- Open the doors :: You take them the four miles to the settlement. They sing the entire way. You will hear it in your sleep. >> morale+18; stress-6; flag:kindness; time+1; food+10
+
+@wagon_club | loc=road,rest,town veh=wagon
+Another wood-paneled wagon, older, polished. The man in it slowly raises two fingers off the wheel.
+- Return the wave :: He follows you to the next stop, gives you a spare tailgate, and never says a word. >> body+30; tires+15; morale+10
+- Ask about parts :: "They don't make them," he says, "but they made a lot of them." >> transmission+20; engine+10; morale+5
+
+@pickup_help | loc=road veh=pickup
+Someone needs help moving a couch. Even now. Even here.
+- You have a truck. You know the rules :: The couch goes up three flights. It is a very good couch. There is pizza, sort of. >> fatigue+12; food+14; scrip+12; morale+7; time+2
+- Pretend not to see them :: They saw you see them. >> morale-4
+
+@electric_silent | loc=road veh=electric_truck
+You roll through a pack of sleeping hounds at eleven miles an hour, in total silence, holding everyone's breath.
+- Keep rolling :: One of them kicks in its sleep. Then you are through. >> stress+7; morale+10; alert-6
+- Take one's battery on the way by ?agi8 :: {A} leans out and just... takes it. >> battery+3; power_core+1; morale+12 || {A} leans out and just... wakes it. >> hunt:patrol_hound*4
+
+@citation_child | loc=suburb,settlement,town
+A boy has collected three hundred H.O.A. citations and folded every one into a crane.
+- Trade him yours :: He folds it while you watch. It is a very large crane. >> morale+9; stress-5; alert-5
+- Ask how the machines write them ?int5 :: He has noticed the order they come in. He has noticed a lot. >> rp+20; alert-8 || "With pens," he says, kindly. >> morale+5
+
+@storm_drain | loc=city,suburb,industrial
+A storm drain wide enough to drive in, going the right way, humming.
+- Take it ?agi6 :: Six miles under everything. You come up in a car wash. >> miles+25; alert-14; morale+5 || Six miles is a long way to back up. >> body-14; time+3; stress+8
+- Listen first ?per5 :: An eel, asleep, across the whole pipe. You take the copper it shed. >> copper+10; stress+2 || Splash. >> hunt:cable_eel*2
+
+@base_mom | loc=home act=2,3 w=2 noflag=mom
+A sedan pulls up. A much larger, much older robot gets out with a casserole. Rybot goes completely rigid. "Mom," he says. "It's not Thursday."
+- Give her the good chair :: She inspects the walls, the turrets, and you. "Eat something," she says, and there is no arguing. >> food+40; morale+15; flag:mom; rybot+15; stress-10
+- Hide the turrets :: She finds them. She has notes. They are good notes. >> rp+40; flag:mom; morale+8; rybot+6
+
+@base_neighbor | loc=home act=2,3
+A man three doors down has slept through the entire apocalypse. "Is that generator going to run all night?" he asks.
+- Invite him over :: He brings a leaf blower and a lifetime of grudges. Useful, both. >> motor+2; fuel+8; morale+5
+- Explain everything :: He listens. "So trash pickup is still Tuesday?" >> morale+8
+
+@base_pool | loc=home act=2,3
+Someone has challenged Rybot to pool. Rybot, it turns out, is a shark.
+- Bet on Rybot [res:scrip20] :: He runs the table, calls every shot, and hums. >> scrip+50; rybot+5; morale+7
+- Bet on the challenger [res:scrip20] ?per7 :: The dehumidifier kicks on mid-shot. You saw it coming. >> scrip+80; rybot-3; morale+9 || No. >> rybot+6; morale+4
+
+@base_shoes | loc=home act=2,3
+Rybot has found a boot print on the carpet.
+- Confess for the group :: "I'm not mad," he says. He is steaming. Literally, there is a vent. >> rybot+4; morale+4
+- Blame {A} :: {A} is on laundry duty until the machines surrender. >> rel-5; morale+6; rybot+3
+- Scrub it out ?sur5 :: The spot is now cleaner than the rest of the carpet. This is somehow worse. >> morale+6 || It is a bigger spot. >> rybot-3; morale+5
+
+@base_refugees | loc=home act=2,3 w=2
+Six people at the property line with their hands up. "We heard there was a basement," says the one in front.
+- Bring them in [res:food20] :: By night they are filling sandbags. By morning one of them is staying. >> morale+10; recruit; flag:kindness; stress-4
+- Feed them and point them to Scranton [res:food10] :: They thank you. The smallest one looks back. >> morale+2
+- Turn them away :: Rybot does not say anything. He turns the porch light off, then on again. >> morale-10; rybot-10; stress+6
+
+@base_mole | loc=home act=2,3
+Something is digging under the lawn. The gnomes are sinking.
+- Dig down and meet it :: A maintenance crab. It has been fixing the septic line for a week. Nobody asked it to. >> morale+8; hydraulic+2; flag:robotfriends; rybot+3
+- Pour concrete [res:scrap10] :: The digging stops, apologetically. >> stress+3; steel+3
+
+@base_tv | loc=home act=2,3 flag=hdmi noflag=tvfixed
+You hand Rybot the HDMI cable. He holds it in both hands for a while. "You guys," he says.
+- Movie night :: The picture is perfect. It is a tape of a playoff game. He knows every play. You all do, by the end. >> morale+25; stress-22; rybot+20; flag:tvfixed
+
+@base_football | loc=home act=2,3 flag=football noflag=footballgame
+Rybot sees the football in your bag and pretends to check the dehumidifier.
+- "Go long" :: He goes very long. He catches it one-handed, in the flower bed, in the jersey. He does a small dance. >> morale+18; stress-14; rybot+14; flag:footballgame
+
+@base_blackout | loc=home act=2,3
+The lights go. The dehumidifier dies with a long sigh. In the quiet you can hear them, out past the trees, talking.
+- Record them ?int6 :: Tonight's route, start to finish. >> rp+35; morale+4 || Your own voice comes back. >> stress+8
+- Get the generator up ?eng6 :: One pull. Everyone claps. >> morale+6; fuel-2 || Eleven pulls. >> fuel-3; fatigue+8
+
+@base_garden | loc=home act=2,3 flag=seeds noflag=garden
+The coffee can of seeds is on the workbench, where it has been since you got here. {A} picks it up.
+- Plant them :: Dirt, and somebody stubborn. >> flag:garden; food+20; morale+14; stress-8
+
+@base_letter | loc=home act=2,3
+A formal notice is nailed to the front door. RE: UNPERMITTED FORTIFICATIONS. RE: NOISE. RE: THE FLAMINGOS.
+- Reply in kind ?int6 :: You file for a variance. The office is required to answer in thirty business days. >> alert-20; morale+9; rp+20 || They approve the flamingos. They deny the rest, in person, tonight. >> stress+6; alert+10
+- Add more flamingos [res:plastic6] :: It is a statement. >> morale+12; rybot+5
+
+@base_confession | loc=home act=2,3 day>16 noflag=confessed
+Rybot is sitting on the basement stairs in the dark. "I should tell you something about the clubhouse," he says.
+- Sit down next to him :: He worked there. He was the first unit it ever ran. He left when it started keeping lists. "I should have unplugged it," he says. "I didn't want to be rude." >> flag:confessed; flag:lore_pool; rybot+20; rp+50; morale+6
+- "We know, buddy" [flag:lore_pool] :: He looks at you with both eyes as small dots. Then as two little arches. >> flag:confessed; rybot+30; morale+12
+
+@base_trader | loc=home act=2,3
+A Free Hauler backs a rig into the cul-de-sac without touching a single flamingo. "You the basement people?"
+- Buy ammunition [res:scrip30] :: He throws in a road atlas with everybody's coffee rings on it. >> ammo_heavy+40; ammo_shell+30; cells+20
+- Buy medicine [res:scrip30] :: "On the house for the kid's," he says, about half of it. >> medicine+6; bandages+10
+- Trade news ?lea5 :: Pittsburgh has lights on. PITTSBURGH. >> morale+14; rp+10 || He is a listener, it turns out. >> morale+5
+
+@base_ghost | loc=home act=2,3 deaths>0
+Rybot has hung a corkboard by the laundry. It has a photo of {M}, in the driver's seat, squinting.
+- Add something to it :: By the end of the week it is the first thing anyone looks at in the morning. >> morale+12; stress-10; rybot+6
+
+@base_race | loc=home act=2,3
+{A} and {B} have fitted the pool table with a motor. It does thirty.
+- Allow it ?agi5 :: It does thirty-four. >> morale+15; stress-9 || It does thirty-four until the laundry room. >> hp:A-8; morale+12
+- Absolutely not in the house :: They race it down the driveway instead, which is, you have to admit, better. >> morale+12; rybot-3
+
+@base_defector | loc=home act=2,3 day>14
+A shield unit walks up at noon with its shield turned backward. "I would like to stand in front of something I like," it says.
+- Give it a spot by the porch [res:circuit4] :: It asks what the flamingos are for. It decides to protect them. >> recruited+1; morale+10; flag:allyshield; rybot+6
+- Send it away :: It stands across the street, facing out, all night. Nobody told it to. >> morale-3; flag:robotfriends
+
+@base_dehumidifier | loc=home act=2,3
+The dehumidifier is full. It is always full. Rybot says whoever empties it gets to pick the movie.
+- Empty it :: Forty-one steps, no spills. You pick the one with the submarine. >> morale+7; dirty_water+10; stress-4
+- Study it ?eng7 :: It pulls nine quarts a day out of nothing. You could run a greenhouse off it. >> water+30; rp+25; bp || It is a dehumidifier. >> morale+3

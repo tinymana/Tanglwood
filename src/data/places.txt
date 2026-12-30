@@ -1,0 +1,88 @@
+# id|Name|ST|lat|lon|type|biome
+burbank|Burbank|CA|34.18|-118.31|suburb|socal
+sandiego|San Diego|CA|32.80|-117.10|city|socal
+bakersfield|Bakersfield|CA|35.37|-119.02|farm|socal
+barstow|Barstow|CA|34.90|-117.02|junkyard|desert
+joshuatree|Joshua Tree|CA|34.0|-116.1|park|desert
+palmsprings|Palm Springs|CA|33.83|-116.55|mall|desert
+fortirwin|Fort Irwin|CA|35.35|-116.45|military|desert
+vegas|Las Vegas|NV|36.17|-115.14|city|desert
+groom|Groom Lake Annex|NV|37.35|-115.8|lab|desert
+ely|Ely|NV|39.25|-114.89|town|mountain
+reno|Reno|NV|39.53|-119.81|city|mountain
+kingman|Kingman|AZ|35.19|-114.05|gas|desert
+phoenix|Phoenix|AZ|33.45|-112.07|city|desert
+tucson|Tucson Boneyard|AZ|32.22|-110.97|junkyard|desert
+flagstaff|Flagstaff|AZ|35.2|-111.65|town|mountain
+monument|Monument Valley|UT|36.98|-110.1|park|canyon
+stgeorge|St. George|UT|37.1|-113.58|settlement|canyon
+saltlake|Salt Lake City|UT|40.76|-111.89|city|mountain
+moab|Moab|UT|38.57|-109.55|park|canyon
+gallup|Gallup|NM|35.53|-108.74|gas|canyon
+albuquerque|Albuquerque|NM|35.08|-106.65|city|canyon
+roswell|Roswell|NM|33.39|-104.52|lab|desert
+elpaso|El Paso|TX|31.76|-106.49|city|desert
+grandjunction|Grand Junction|CO|39.06|-108.55|town|canyon
+denver|Denver|CO|39.74|-104.99|city|mountain
+cheyennemtn|Cheyenne Mountain|CO|38.7|-105.1|bunker|mountain
+pueblo|Pueblo Steelworks|CO|38.2|-104.5|factory|mountain
+rocksprings|Rock Springs|WY|41.59|-109.2|rest|plains
+cheyenne|Cheyenne|WY|41.14|-104.82|military|plains
+rapidcity|The Badlands|SD|43.95|-102.8|park|plains
+siouxfalls|Sioux Falls|SD|43.55|-96.73|hospital|plains
+northplatte|North Platte|NE|41.12|-100.77|town|plains
+omaha|Omaha|NE|41.26|-95.93|city|farmland
+goodland|Goodland|KS|39.35|-101.71|gas|plains
+dodgecity|Dodge City|KS|37.75|-100.02|settlement|plains
+salina|Salina|KS|38.84|-97.61|farm|farmland
+wichita|Wichita Works|KS|37.69|-97.34|factory|farmland
+amarillo|Amarillo|TX|35.2|-101.83|town|plains
+lubbock|Lubbock|TX|33.58|-101.86|farm|plains
+sanantonio|San Antonio|TX|29.6|-98.49|city|south
+dallas|Dallas|TX|32.78|-96.8|city|south
+okc|Oklahoma City|OK|35.47|-97.52|city|plains
+tulsa|Tulsa|OK|36.15|-95.99|industrial|plains
+kansascity|Kansas City|MO|39.1|-94.58|city|farmland
+springfieldmo|Springfield|MO|37.21|-93.29|grocery|farmland
+stlouis|St. Louis|MO|38.63|-90.2|city|industrial
+desmoines|Des Moines|IA|41.59|-93.62|city|farmland
+amana|Amana|IA|41.8|-91.87|settlement|farmland
+minneapolis|Minneapolis|MN|44.9|-93.27|mall|farmland
+madison|Madison|WI|43.07|-89.4|town|farmland
+chicago|Chicago|IL|41.88|-87.63|city|industrial
+peoria|Peoria|IL|40.69|-89.59|industrial|farmland
+littlerock|Little Rock|AR|34.75|-92.29|town|south
+memphis|Memphis|TN|35.15|-90.05|city|south
+neworleans|New Orleans|LA|30.0|-90.07|city|south
+jacksonms|Jackson|MS|32.3|-90.18|hospital|south
+birmingham|Birmingham|AL|33.52|-86.8|factory|south
+atlanta|Atlanta|GA|33.75|-84.39|city|south
+nashville|Nashville|TN|36.16|-86.78|city|south
+chattanooga|Chattanooga|TN|35.05|-85.31|town|appalachia
+oakridge|Oak Ridge|TN|36.01|-84.4|lab|appalachia
+knoxville|Knoxville|TN|35.96|-83.72|mall|appalachia
+louisville|Louisville|KY|38.25|-85.76|city|industrial
+lexington|Lexington|KY|38.04|-84.5|farm|appalachia
+indianapolis|Indianapolis|IN|39.77|-86.16|city|industrial
+fortwayne|Fort Wayne|IN|41.08|-85.14|factory|industrial
+detroit|Detroit|MI|42.33|-83.05|factory|industrial
+toledo|Toledo|OH|41.6|-83.54|industrial|industrial
+cleveland|Cleveland|OH|41.45|-81.69|city|industrial
+columbus|Columbus|OH|39.96|-83.0|city|industrial
+dayton|Wright-Patt|OH|39.78|-84.1|military|industrial
+cincinnati|Cincinnati|OH|39.1|-84.51|city|industrial
+charlestonwv|Charleston|WV|38.35|-81.63|town|appalachia
+wheeling|Wheeling|WV|40.06|-80.72|suburb|appalachia
+roanoke|Roanoke|VA|37.27|-79.94|town|appalachia
+mtweather|Mount Weather|VA|39.06|-78.0|bunker|appalachia
+charlotte|Charlotte|NC|35.23|-80.84|city|south
+richmond|Richmond|VA|37.54|-77.44|hospital|appalachia
+washington|Washington|DC|38.95|-77.04|city|industrial
+buffalo|Buffalo|NY|42.85|-78.8|city|industrial
+pittsburgh|Pittsburgh|PA|40.44|-80.0|city|appalachia
+breezewood|Breezewood|PA|40.0|-78.24|gas|appalachia
+altoona|Altoona|PA|40.52|-78.45|junkyard|appalachia
+statecollege|State College|PA|40.85|-77.7|settlement|appalachia
+harrisburg|Harrisburg|PA|40.27|-76.88|city|appalachia
+scranton|Scranton|PA|41.41|-75.7|mall|appalachia
+tanglwood|Tanglwood|PA|41.38|-75.15|home|suburb

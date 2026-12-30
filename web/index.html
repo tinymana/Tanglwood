@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TANGLWOOD: 3,000 miles to a friend's basement</title>
+<meta name="description" content="A free browser game. Drive a wood-paneled wagon across machine-occupied America, hunt robots for parts, and hide in Rybot 2000's basement in Pennsylvania." />
+<meta name="theme-color" content="#0b0f1a" />
+<meta property="og:type" content="website" /><meta property="og:title" content="TANGLWOOD" />
+<meta property="og:description" content="3,000 miles. A machine apocalypse. A friend with a basement. Play free in your browser." />
+<meta property="og:url" content="https://tinymana.github.io/Tanglwood/" /><meta property="og:image" content="https://tinymana.github.io/Tanglwood/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="icon-192.png" /><link rel="apple-touch-icon" href="icon-192.png" /><link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+<header class="hero">
+  <div class="art" aria-hidden="true"></div>
+  <div class="in">
+    <h1><img src="art/key/logo.webp" alt="TANGLWOOD" width="1100" height="330" /></h1>
+    <p class="big">Your robot friend has a basement in Pennsylvania. You are in California. Everything in between has red eyes.</p>
+    <p class="cta"><a class="go" href="play/">Play now</a><span>Free, in your browser.<br />Phone, tablet or desktop.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="radio" aria-label="Rybot's first transmission">
+  <div class="face"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M70 12l6-10M80 14l6-10" stroke="#b9a06a" stroke-width="3" /><rect x="12" y="14" width="96" height="62" rx="14" fill="#e8d3a0" /><rect x="24" y="24" width="72" height="42" rx="8" fill="#0a1214" /><path class="eye" d="M36 50q7-13 14 0M70 50q7-13 14 0" fill="none" stroke="#59e2f5" stroke-width="5" stroke-linecap="round" /></svg></div>
+  <blockquote><p id="say">"Hey man, it's Rybot. You guys can crash in my basement if you want. I've got a generator, a mini fridge, and a pretty decent internet connection. Just take your shoes off."</p><footer>Rybot 2000, on a dead radio band, August 26, 2047. <button id="more">Say something else</button></footer></blockquote>
+</section>
+
+<section class="route">
+  <div class="wrap"><h2>Pick your own way across</h2>
+  <p>More than eighty places and the roads between them. Take the interstate and get noticed, or take the mountain road and get lost. Every seed deals a different country.</p></div>
+  <div class="map"><svg id="map" role="img" aria-label="A road map of the United States with one route drawn from Burbank, California to Tanglwood, Pennsylvania"></svg></div>
+</section>
+
+<section class="part">
+  <img class="shot" src="site-road.webp" alt="The wagon parked under orange Pennsylvania hills at dusk, with fuel, speed and transmission gauges below" width="585" height="1266" loading="lazy" />
+  <div><h2>Keep five people alive in one car</h2>
+  <p>Food, water, fuel, tires, tempers. One of them fixes engines. One of them delivers pizza and knows every shortcut. One of them has hidden an air horn somewhere in the car.</p>
+  <p>There are 215 things that can happen out there. Some of them are a goat.</p></div>
+</section>
+
+<section class="part flip">
+  <img class="shot" src="site-hunt.webp" alt="A top-down hunt in an autumn forest, one survivor stripping a fallen machine near the parked wagon" width="585" height="1266" loading="lazy" />
+  <div><h2>Hunt the machines for parts</h2>
+  <p>Real-time hunts with real controls: two thumbs, a mouse, or a gamepad. Shoot a machine to pieces and you get scrap. Cut its power coupling and you get the good stuff, intact.</p>
+  <p>You only keep what you carry back to the car.</p></div>
+</section>
+
+<section class="bestiary">
+  <div class="wrap"><h2>Fifty-three machines to learn</h2><p>Forty-four kinds that roam, and nine legendary ones that each own a piece of the map. You learn how they come apart by taking them apart.</p></div>
+  <div class="herd" id="herd"></div>
+</section>
+
+<section class="gun">
+  <div class="wrap"><h2>Grandpa's rifle comes with you</h2><p>Rebuild a weapon and it keeps its name, its level and every kill. The rifle off your garage wall can end up editing the horizon.</p></div>
+  <ol class="evo"><li><img src="art/guns/hunting_rifle.webp" alt="" loading="lazy" /><b>Hunting Rifle</b>Shoots straight, tells stories.</li><li><img src="art/guns/pneumatic_rifle.webp" alt="" loading="lazy" /><b>Pneumatic Rifle</b>Hits like a filing cabinet.</li><li><img src="art/guns/magnetic_rifle.webp" alt="" loading="lazy" /><b>Magnetic Rifle</b>Coils from a crane, slugs from a junk drawer.</li><li><img src="art/guns/railgun.webp" alt="" loading="lazy" /><b>Railgun</b>Edits the horizon.</li></ol>
+</section>
+
+<section class="part">
+  <img class="shot" src="site-siege.webp" alt="Night at Rybot's house: turrets and walls on the lawn, lit windows, machines coming out of the dark" width="585" height="1266" loading="lazy" />
+  <div><h2>Then they follow you home</h2>
+  <p>You make it. There is soup. At 3:10 in the morning something lands on the lawn.</p>
+  <p>Bolt the guns you built on the road onto the front yard, wire up a generator, tell your people where to stand, and hold the house until dawn. Upgrade Rybot, who starts out throwing soda cans. Then go take back the neighborhood, one cul-de-sac at a time.</p></div>
+</section>
+
+<section class="last"><div class="in"><h2>Porch light's on.</h2><p>No download, no account. Your trip saves on your device, and it keeps working offline once it has loaded.</p><p class="cta"><a class="go" href="play/">Start the drive</a></p></div></section>
+</main>
+<footer class="foot"><a href="https://tinymana.games/"><img src="studio.webp" alt="Tiny Mana Studios" width="150" height="150" loading="lazy" /></a><p>TANGLWOOD is a Tiny Mana Studios game, directed by Ian Dunn.</p></footer>
+<script type="module" src="./site.ts"></script>
+</body>
+</html>

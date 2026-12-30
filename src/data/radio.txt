@@ -1,0 +1,124 @@
+# condition(s) | line
+act=1 day<3 | Hey man, it's Rybot. You guys can crash in my basement if you want. I've got a generator, a mini fridge, and a pretty decent internet connection. Just take your shoes off.
+act=1 day<4 heard=shoes_off | I should clarify. It's a carpet thing. It's nothing personal.
+act=1 day<6 | How many of you is it again? {N}? Okay. I have {N} towels if we count the beach one.
+any act=1 | How far out are you guys?
+act=1 left<2600 | {L} miles. That's not that many. That's like one mile, a bunch of times.
+act=1 st=NE | You're still in Nebraska?
+act=1 st=KS | Kansas is the one that's the same the whole way, right?
+act=1 st=TX | Texas is not on the way. I'm not mad. I'm looking at a map and I'm not mad.
+act=1 !flag=hdmi | Do any of you have an HDMI cable?
+act=1 !flag=hdmi heard=HDMI_cable | Not to be weird about it, but if you see an HDMI cable. Six foot. Or whatever.
+act=1 flag=hdmi | Somebody said you found an HDMI cable. I'm being normal about it.
+act=1 day>3 | My mom might be coming over Thursday.
+act=1 day>8 heard=Thursday | She did not come over Thursday. She's saying maybe this Thursday.
+act=1 left<1800 | I cleared out half the basement.
+act=1 left<900 heard=half_the_basement | I cleared out the other half of the basement. I found a third half.
+act=1 left<700 | Please don't park on the lawn.
+act=1 left<350 | Seriously about the lawn. There's a whole history with the lawn.
+act=1 st=CA | California's where they make the raisins. That's all I know about it. Drive safe.
+act=1 st=NV | Don't gamble. I know what you're like. I don't, actually. Are you like that?
+act=1 st=AZ | Is it a dry heat? Everyone always says it's a dry heat. I've never understood what that was supposed to do for me.
+act=1 st=UT | If you see an arch, that's normal there.
+act=1 st=CO | Your ears are going to pop. Chew something. I don't have ears, I read about it.
+act=1 st=NM | I had a pen pal in New Mexico. He was a parking meter. Good guy. Never late.
+act=1 st=WY | Wyoming! Is it real? People go back and forth.
+act=1 st=SD | See if they still have the giant heads.
+act=1 st=OK | There's a song about that one. I won't sing it. I could, though.
+act=1 st=MO | You're at the arch? Do not go under the arch. Something lives in the arch.
+act=1 st=IA | I hear nice things about Iowa. I hear one nice thing. It's corn.
+act=1 st=IL | If you pass a hot dog place, no ketchup. They can tell.
+act=1 st=IN | Do they still do the race there? They don't, do they. I miss the race.
+act=1 st=OH | You're one state away. You're ONE STATE away. I'm going to vacuum.
+act=1 st=TN | Bring me a T-shirt. Extra large. It has to go over the jersey.
+act=1 st=LA | You are so far south right now. Is there soup? Bring soup.
+act=1 st=KY | Fun fact, I was almost a bourbon robot.
+act=1 st=WV | Those roads are twisty. Whoever gets carsick, sit up front. I'm looking at {A}.
+act=1 st=PA | YOU'RE IN PENNSYLVANIA. I'm calm. I'm putting out the good coasters.
+act=1 st=MI | That's the wrong lake. All of those are the wrong lake.
+act=1 st=MN | You can go in the big mall for ten minutes. TEN.
+act=1 st=GA | Peaches? Can peaches ride in the back?
+act=1 st=VA | Virginia's long. It gets you at an angle.
+act=1 st=NY | You overshot. It's okay. It happens. You just go down now.
+act=1 wx=rain | It's raining here too. I like that. Same rain, kind of.
+act=1 wx=storm | I can hear your thunder on the radio. Pull over if it's bad. The basement isn't going anywhere, it's a basement.
+act=1 wx=snow | Snow already? Pump the brakes. Not like, emotionally. The actual brakes.
+act=1 wx=fog | If something in the fog says it's me, ask it what number I am. It's 33.
+act=1 wx=heat | Drink water. I'm serious. I set a timer for you guys and everything.
+act=1 wx=dust | You sound like you're inside a vacuum cleaner. I dated one once. Long story.
+freshloss | I heard about {M}. I don't have a good thing to say. I'm just going to stay on the line for a minute, okay?
+freshloss act=1 | I set out a coaster for {M} already. I'm going to leave it out.
+act=1 lost>1 | You keep each other close, okay? I've got room for all of you. I want to need all of it.
+act=1 lost>0 | I don't know how you guys do it. When I lose somebody I just replay the logs.
+act=1 party<3 | It's quiet on your end. That's okay. I can talk. I can talk for hours, ask anybody.
+act=1 party=1 | Just you now, huh, {A}. Okay. Okay. I'm going to call more often.
+act=1 party>6 | How many people did you PICK UP? No, it's fine. I'll borrow chairs.
+act=1 boss=roadrunner | You blew up the Roadrunner? I had a poster of that car.
+act=1 boss=mirage | They're saying on the scanner that a thing that doesn't exist got destroyed. Was that you?
+act=1 boss=widow | The Widow? THE Widow? I'm not going to sleep tonight. I don't sleep. I'm not going to start.
+act=1 boss=mountain_king | So who's king of the mountain now? Is it {A}? Tell {A} I said congratulations, your majesty.
+act=1 boss=harvester | Kansas sent a thank-you note. I don't know how they got my address. It has a pie on it.
+act=1 boss=gateway | You opened the RIVER. People are crossing the river right now because of you guys.
+act=1 boss=iron_horse | I always liked trains. I guess I still do. Not that one. That one had it coming.
+act=1 boss=butcher | Good. Good. I'm glad. I don't even eat and I'm glad.
+boss=collector | You beat it? The Collector? It's had my file for six years. Is my file okay?
+act=1 collector>0 | A thing with six headlights. Taking notes. Yeah. Don't let it get your name spelled right.
+act=1 collector>2 | It's following you, isn't it. It used to follow me. You have to be boring at it.
+act=1 tier>2 | {A} says you built a new one. A new WHAT, {A}? You just said "a new one" and made a noise.
+act=1 tier>3 | Send me the drawings for that thing. No reason. I have a workbench and no hobbies.
+act=1 tier>4 | You have a PLASMA rifle? In the car? With the snacks?
+act=1 tier>5 | I'm not letting that thing in the house without a lens cap.
+act=1 kills>10 | The scanner's calling you guys "a pattern." That's a compliment, from them.
+act=1 kills>40 | They put out a bulletin on you. The drawing's terrible. They made {A} so tall.
+act=1 kills>90 | There's a kiosk down the street that flinches when I say your names.
+act=1 friends>0 | I heard you were nice to one of us. You didn't have to do that. Anyway. Thanks.
+act=1 friends>2 | Word's getting around, you know. About you guys and robots. It's good word.
+act=1 flag=cruel | I heard about the one that asked you not to. I'm not saying anything. I just heard about it.
+act=1 veh=wagon | Is that the wagon with the wood on it? Oh, that's going to look so good in the driveway. IN the driveway.
+act=1 veh=school_bus | Okay so a bus will not fit in the driveway. I measured. I measured twice.
+act=1 veh=rv | Does the RV have its own bathroom? Asking because of my bathroom.
+act=1 veh=electric_truck | You can charge it here. The outlet by the dryer. Not the other outlet. The other outlet is a whole situation.
+act=1 veh=sedan | All of you? In a SEDAN? Take turns breathing.
+act=1 veh=camper_van | I bet that van smells like a story.
+act=1 flag=goat | There's a what in the car? ...Is he house-trained?
+act=1 flag=dog | A dog. A real dog. Tell him I have a couch. Tell him right now.
+act=1 flag=pup | You have a baby one? Of US? Does it have a name? Does it need a little jersey?
+act=1 flag=joan | There's a BABY? I'm putting foam on the corners. I'm putting foam on ALL the corners.
+act=1 flag=wedding | A wedding! I would have come. I would have worn the good jersey. I only have the one. It's good though.
+act=1 flag=unit7 | Put Unit 7 on. ...Hey, man. Yeah. No, they're good people. Yeah. The feeling gets quieter.
+act=1 flag=casserole | You met Deb? Does she still have the shotgun? I'll wash the dish. I'll wash it tonight.
+act=1 flag=football | Somebody told me you have a football. I'm just going to go stand outside for a bit.
+act=1 flag=hoaoffer | It offered you a house, huh. It offered me one too. There's no such thing as pool access.
+act=1 food<20 | Are you eating? You sound like people who aren't eating. I've got forty cans of soup down here with your names on them. Literally. I had a marker.
+act=1 up=solar | Solar panels! Look at you. Living off the land. Sort of off the sky.
+act=1 up=gun_mount | You put a gun on the roof. Of the car. Where the luggage goes. Okay. Okay!
+act=1 prof=pizza | Is it true one of you delivered pizza? What's your radius? Theoretically?
+act=1 prof=gamer | Tell your gamer I've got the old console hooked up. Two controllers. One's sticky. That one's the guest one.
+act=1 prof=chef | You have a CHEF? I have a hot plate. I'm embarrassed about the hot plate.
+act=1 prof=electrician | When your electrician gets here I need them to look at something and not ask questions about it.
+act=1 day>10 | I got new batteries for the flashlights, so that's handled.
+act=1 day>14 | I've been practicing saying hi. "Hey, guys." "Hey guys!" Which one? Think about it.
+act=1 day>18 | Day {N}-hundred. I lost count. How are you? What did you eat? What's outside your window right now?
+act=1 day>22 | Still here. Porch light's on. I changed the bulb so it'd stay on.
+act=1 day>28 | It's getting cold at night. There's a heater down here. It ticks. You get used to it. You get to like it.
+any act=1 | What's everybody's favorite chip? I'm at the store. I'm in the store. Nobody else is in the store.
+any act=1 | I taught myself to make chili. It's not good chili. I can't taste it, so I went by the look on the neighbor's face.
+any act=1 | Do you guys like ping-pong? I have a pool table. You could put a board on it. I'd have to find a board.
+any act=1 | If you hear me go quiet, it's just the dehumidifier. It's on the same breaker.
+any act=1 | I alphabetized the tapes. Then I put them back, because it felt like showing off.
+any act=1 | Say something. Anything. I like to know it's on.
+any act=1 | Which side does everybody sleep on? I'm doing a chart.
+any act=1 | You ever just sit on the stairs? They're good stairs.
+any act=1 | A guy came by to read the meter. It was a machine. He read it though. He did a good job.
+any act=1 | I'm watching the road from the front window. It's a normal amount of watching.
+act=1 left<1500 | You're past halfway. I put it on the calendar. It says "PAST HALFWAY." There's a sticker.
+act=1 left<500 | I can almost hear the car. That's probably not possible. I can almost hear it though.
+act=1 left<150 | Okay. Okay okay okay. Okay. I'm fine. See you soon. Shoes off. Okay.
+act=2 night<2 | I'm so sorry about the lawn. I'm so sorry about all of it. I'm really glad you're here.
+act=2 night>2 | Does anyone want to split a soda? I can't drink it. I just like the splitting part.
+act=2 night>4 | You guys are really good at this. That's a weird thing to be good at. I'm proud, though.
+act=2 rylevel>3 | They put a repair arm on me and now I keep fixing things that aren't broken. The clock's in eleven pieces.
+act=2 rylevel>6 | I can fly now. Did you see? Did ANYBODY see? I went over the garage.
+act=2 rylevel>9 | RYBOT 3000. I still can't open the pickle jar. It's a grip thing.
+act=3 | We could take the clubhouse back. I know where the key is. It's under the fake rock. It was always under the fake rock.
+act=3 night>10 | I walked down to the mailbox today. Just walked. Nobody shot at me. I got a catalog.

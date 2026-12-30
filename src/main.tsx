@@ -1,0 +1,3 @@
+import { createRoot } from 'react-dom/client'; import '@fontsource/graduate/400.css'; import '@fontsource/barlow/500.css'; import '@fontsource/barlow/600.css'; import '@fontsource/barlow-semi-condensed/500.css'; import '@fontsource/barlow-semi-condensed/600.css'; import '@fontsource/share-tech-mono/400.css'; import './ui/style.css'; import { App } from './ui/App';
+declare const __DEV__: boolean; createRoot(document.getElementById('root')!).render(<App />);
+if ('serviceWorker' in navigator && !__DEV__) window.addEventListener('load', () => { void navigator.serviceWorker.register(new URL('../sw.js', document.baseURI).href).catch(() => undefined); });
