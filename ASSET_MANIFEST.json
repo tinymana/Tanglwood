@@ -682,9 +682,9 @@
    "license": "Public domain data, us-atlas ISC"
   },
   {
-   "group": "audio",
+   "group": "music and effects",
    "path": "src/audio/engine.ts",
-   "source": "All sound, music and Rybot speech synthesized at run time. No recordings",
+   "source": "Synthesized at run time. No recordings",
    "license": "Tiny Mana Studios"
   },
   {
@@ -692,6 +692,12 @@
    "path": "node_modules/@fontsource",
    "source": "Graduate, Barlow, Barlow Semi Condensed, Share Tech Mono",
    "license": "SIL Open Font License"
+  },
+  {
+   "group": "Rybot voice",
+   "path": "public/vo/",
+   "source": "155 lines generated with ElevenLabs (eleven_v4), voice \"Eugene - Conversational Quirky Dad\". Line list and voice id in tools/voice.json",
+   "license": "Tiny Mana Studios ElevenLabs Pro plan"
   }
  ]
 }

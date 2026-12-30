@@ -1,9 +1,9 @@
 # condition(s) | line
 act=1 day<3 | Hey man, it's Rybot. You guys can crash in my basement if you want. I've got a generator, a mini fridge, and a pretty decent internet connection. Just take your shoes off.
 act=1 day<4 heard=shoes_off | I should clarify. It's a carpet thing. It's nothing personal.
-act=1 day<6 | How many of you is it again? {N}? Okay. I have {N} towels if we count the beach one.
+act=1 day<6 | How many of you is it again? Okay. I have five towels, if we count the beach one.
 any act=1 | How far out are you guys?
-act=1 left<2600 | {L} miles. That's not that many. That's like one mile, a bunch of times.
+act=1 left<2600 | I looked up how many miles it is. That's not that many. That's like one mile, a bunch of times.
 act=1 st=NE | You're still in Nebraska?
 act=1 st=KS | Kansas is the one that's the same the whole way, right?
 act=1 st=TX | Texas is not on the way. I'm not mad. I'm looking at a map and I'm not mad.
@@ -33,7 +33,7 @@ act=1 st=OH | You're one state away. You're ONE STATE away. I'm going to vacuum.
 act=1 st=TN | Bring me a T-shirt. Extra large. It has to go over the jersey.
 act=1 st=LA | You are so far south right now. Is there soup? Bring soup.
 act=1 st=KY | Fun fact, I was almost a bourbon robot.
-act=1 st=WV | Those roads are twisty. Whoever gets carsick, sit up front. I'm looking at {A}.
+act=1 st=WV | Those roads are twisty. Whoever gets carsick, sit up front. You know who you are.
 act=1 st=PA | YOU'RE IN PENNSYLVANIA. I'm calm. I'm putting out the good coasters.
 act=1 st=MI | That's the wrong lake. All of those are the wrong lake.
 act=1 st=MN | You can go in the big mall for ten minutes. TEN.
@@ -46,17 +46,17 @@ act=1 wx=snow | Snow already? Pump the brakes. Not like, emotionally. The actual
 act=1 wx=fog | If something in the fog says it's me, ask it what number I am. It's 33.
 act=1 wx=heat | Drink water. I'm serious. I set a timer for you guys and everything.
 act=1 wx=dust | You sound like you're inside a vacuum cleaner. I dated one once. Long story.
-freshloss | I heard about {M}. I don't have a good thing to say. I'm just going to stay on the line for a minute, okay?
-freshloss act=1 | I set out a coaster for {M} already. I'm going to leave it out.
+freshloss | I heard what happened. I don't have a good thing to say. I'm just going to stay on the line for a minute, okay?
+freshloss act=1 | I set out coasters for everybody already. I'm not putting any of them away.
 act=1 lost>1 | You keep each other close, okay? I've got room for all of you. I want to need all of it.
 act=1 lost>0 | I don't know how you guys do it. When I lose somebody I just replay the logs.
 act=1 party<3 | It's quiet on your end. That's okay. I can talk. I can talk for hours, ask anybody.
-act=1 party=1 | Just you now, huh, {A}. Okay. Okay. I'm going to call more often.
+act=1 party=1 | Just you now, huh. Okay. Okay. I'm going to call more often.
 act=1 party>6 | How many people did you PICK UP? No, it's fine. I'll borrow chairs.
 act=1 boss=roadrunner | You blew up the Roadrunner? I had a poster of that car.
 act=1 boss=mirage | They're saying on the scanner that a thing that doesn't exist got destroyed. Was that you?
 act=1 boss=widow | The Widow? THE Widow? I'm not going to sleep tonight. I don't sleep. I'm not going to start.
-act=1 boss=mountain_king | So who's king of the mountain now? Is it {A}? Tell {A} I said congratulations, your majesty.
+act=1 boss=mountain_king | So who's king of the mountain now? Is it you? Congratulations, your majesty.
 act=1 boss=harvester | Kansas sent a thank-you note. I don't know how they got my address. It has a pie on it.
 act=1 boss=gateway | You opened the RIVER. People are crossing the river right now because of you guys.
 act=1 boss=iron_horse | I always liked trains. I guess I still do. Not that one. That one had it coming.
@@ -64,12 +64,12 @@ act=1 boss=butcher | Good. Good. I'm glad. I don't even eat and I'm glad.
 boss=collector | You beat it? The Collector? It's had my file for six years. Is my file okay?
 act=1 collector>0 | A thing with six headlights. Taking notes. Yeah. Don't let it get your name spelled right.
 act=1 collector>2 | It's following you, isn't it. It used to follow me. You have to be boring at it.
-act=1 tier>2 | {A} says you built a new one. A new WHAT, {A}? You just said "a new one" and made a noise.
+act=1 tier>2 | Somebody says you built a new one. A new WHAT? They just said "a new one" and made a noise.
 act=1 tier>3 | Send me the drawings for that thing. No reason. I have a workbench and no hobbies.
 act=1 tier>4 | You have a PLASMA rifle? In the car? With the snacks?
 act=1 tier>5 | I'm not letting that thing in the house without a lens cap.
 act=1 kills>10 | The scanner's calling you guys "a pattern." That's a compliment, from them.
-act=1 kills>40 | They put out a bulletin on you. The drawing's terrible. They made {A} so tall.
+act=1 kills>40 | They put out a bulletin on you. The drawing's terrible. They made all of you so tall.
 act=1 kills>90 | There's a kiosk down the street that flinches when I say your names.
 act=1 friends>0 | I heard you were nice to one of us. You didn't have to do that. Anyway. Thanks.
 act=1 friends>2 | Word's getting around, you know. About you guys and robots. It's good word.
@@ -98,7 +98,7 @@ act=1 prof=chef | You have a CHEF? I have a hot plate. I'm embarrassed about the
 act=1 prof=electrician | When your electrician gets here I need them to look at something and not ask questions about it.
 act=1 day>10 | I got new batteries for the flashlights, so that's handled.
 act=1 day>14 | I've been practicing saying hi. "Hey, guys." "Hey guys!" Which one? Think about it.
-act=1 day>18 | Day {N}-hundred. I lost count. How are you? What did you eat? What's outside your window right now?
+act=1 day>18 | It's day... I lost count. How are you? What did you eat? What's outside your window right now?
 act=1 day>22 | Still here. Porch light's on. I changed the bulb so it'd stay on.
 act=1 day>28 | It's getting cold at night. There's a heater down here. It ticks. You get used to it. You get to like it.
 any act=1 | What's everybody's favorite chip? I'm at the store. I'm in the store. Nobody else is in the store.

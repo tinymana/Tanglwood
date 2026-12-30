@@ -27,12 +27,17 @@ There is no server, no account and no paid API. Saves live in the player's brows
 | `src/core/` | The rules, with no graphics |
 | `src/game/` | Phaser scenes: road, hunt, base, basement |
 | `src/ui/` | React screens and controls |
-| `src/audio/` | Synthesized sound and music |
+| `src/audio/` | Synthesized sound and music, and playback of Rybot's lines |
+| `public/vo/` | Rybot's recorded lines, one file per line, named by its text |
 | `web/` | Website source and the game's HTML page |
 | `public/` | Art and icons |
 | `tools/art/` | Blender scripts that made the art |
 
 See GAME_DESIGN, ARCHITECTURE, BALANCING, ROADMAP and PROGRESS for the rest.
+
+## Change something Rybot says
+
+His lines are in `src/data/radio.txt` and `src/data/rybot.ts`. Each recording is matched by its text, so a changed line needs a new recording. `npm test` lists any line without one, and in the game it falls back to robot beeps. The voice is in `tools/voice.json`.
 
 ## Controls
 
